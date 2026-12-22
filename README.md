@@ -1,43 +1,110 @@
-# Portfolio (GitHub Pages)
+# Portfolio — Daulet Niyazov
 
-Static portfolio for **Daulet Niyazov** — iOS apps, case studies, and links. Live site:
+Static portfolio site for **Daulet Niyazov**, mobile developer (iOS · Flutter), Warsaw.
 
-**https://niyazovdaulet.github.io/portfolio/**
+**Live:** https://niyazovdaulet.github.io/portfolio/
+
+Three files do the work: `index.html`, `assets/css/site.css`, `assets/js/site.js`.
+No framework, no build step, no dependencies, no analytics.
 
 ## Run locally
-
-Open `index.html` in a browser, or from this directory:
 
 ```bash
 python3 -m http.server 8080
 ```
 
-Then visit `http://localhost:8080`.
+Then open http://localhost:8080.
 
-## Deploy (overwrite existing Pages site)
+## Deploy
 
-1. Ensure this repository is named **`portfolio`** under the **`niyazovdaulet`** GitHub account (URL must match `https://niyazovdaulet.github.io/portfolio/`).
-2. Commit and push `main` (or your default branch):
+GitHub Pages serves `main` from the repo root.
 
-   ```bash
-   git add -A && git commit -m "Rebuild portfolio site" && git push
-   ```
+```bash
+git add -A && git commit -m "Update portfolio" && git push
+```
 
-3. In GitHub: **Settings → Pages → Build and deployment → Source**: **Deploy from a branch**, branch **`main`**, folder **`/` (root)**.
-4. Wait for the Pages build to finish; hard-refresh the site if you still see the old version.
+**Cache busting:** `index.html` loads `site.css?v=N` and `site.js?v=N`, and the files in
+`assets/media/` carry `?v=N` too. Bump every `N` in `index.html` whenever you change CSS, JS
+or a video — otherwise returning visitors keep the old copy.
 
-## Update Friscora App Store link
+## How the page is built
 
-When the App Store URL is available, add a dedicated **App Store** button in the **Friscora** spotlight section in `index.html` (and on [Friscora-Landing](https://niyazovdaulet.github.io/Friscora-Landing/)) next to the existing GitHub and landing links.
+| Section | What it is |
+|---|---|
+| Hero | Name, positioning, status, and a device playing the Just To Study App Store preview |
+| Ledger | Six factual rows: stores, platforms, languages, stack, release work, location |
+| Theaters 01–03 | Full-bleed dark case studies — Just To Study AI, AnotherLife, Friscora |
+| Index | `<details>` rows for the smaller builds, each with screenshots |
+| Craft | Ship · Build · Design · Operate, with concrete receipts |
+| Path | Career, from compliance and QA into mobile |
+| Contact | Email, links, CV |
+
+**Accent tuning.** Each theater carries its own `--accent` and `--ground` as inline custom
+properties. `site.js` watches which theater covers the top strip of the viewport and copies
+those values onto `:root`, so the masthead, progress bar and links retune to the app you are
+reading about, then revert to the default vermilion on the paper sections.
+
+**The reel.** Each theater pairs a column of narrative "beats" with a sticky device. An
+IntersectionObserver picks the beat nearest the middle of the viewport and cross-fades the
+device to that beat's `data-shot`. On narrow screens the device pins to the top instead and
+the beats scroll underneath it. The `data-shot` value must match a `data-i` on an `<img>` or
+`<video>` inside `[data-stage]` — if it doesn't, nothing switches and nothing breaks.
+
+Reduced motion is honoured: reveals, parallax and cross-fades stop, but the sticky layout
+stays, because layout is not motion.
 
 ## Assets
 
-- Project screenshots live under `assets/images/projects/`.
-- **Friscora demo video:** `assets/media/friscora-demo.m4v` — see `assets/media/README.md` for transcoding and file-size notes (original `app-clip.mov` is too large for GitHub).
-- **AnotherLife demo:** `assets/media/anotherlife-demo.m4v` (replace the file to refresh the recording).
-- CV is served as `assets/cv.pdf` (replace this file when your résumé changes).
-- **WeatherApp Clone** screenshots live in `assets/images/projects/weather/` (replace the PNGs there if you refresh captures).
+Everything served is already resized and compressed; nothing here is a source file.
+
+```
+assets/
+  css/site.css
+  js/site.js
+  cv.pdf                    # replace when the CV changes
+  img/
+    icons/*.png             # app icons, 192px
+    portrait.jpg
+    shots/<project>/NN.jpg  # screenshots, 820–900px wide, JPEG q78
+  media/
+    jts-preview.mp4         # App Store preview, cropped to the screen, 540px, muted
+    *-demo.mp4              # app walkthroughs, 540px, muted
+    *-poster.jpg            # poster frames
+```
+
+Total payload is about 3.7 MB, most of it the three videos.
+
+### Refreshing a screenshot
+
+```bash
+sips -Z 820 -s format jpeg -s formatOptions 78 new.png --out assets/img/shots/filmly/01.jpg
+```
+
+### Refreshing a video
+
+```bash
+ffmpeg -i source.mov -an -vf "scale=540:-2" -c:v libx264 -crf 30 -preset slow \
+  -movflags +faststart assets/media/example-demo.mp4
+ffmpeg -ss 2 -i assets/media/example-demo.mp4 -frames:v 1 -q:v 5 assets/media/example-poster.jpg
+```
+
+An App Store preview video usually has the app's marketing frame and headline around the
+screen. Crop that off before using it inside the CSS device, or you get a phone inside a phone.
+
+## Known gaps
+
+- The **Path** section gives eras ("Now", "Before mobile") rather than exact employment dates,
+  because the dates were not recoverable from `cv.pdf`. Add them to `index.html` in the
+  `.path__when` cells when convenient.
+- **Friscora** is described as in TestFlight. Update the copy and add an App Store button in
+  the Friscora theater once it ships.
+
+## Content accuracy
+
+Everything on the page is checked against the repositories and the CV. No traffic or revenue
+figures are claimed. Friscora is described as rule-based rather than AI-powered, matching its
+own README. Just To Study AI is published by Just To Study; the page says so in the footer.
 
 ## License
 
-Site content © Daulet Niyazov. Project screenshots are from your own apps.
+Site content © Daulet Niyazov. Screenshots are from apps he built.

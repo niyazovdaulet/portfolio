@@ -3,884 +3,1017 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Daulet Niyazov — iOS Developer</title>
+    <title>Daulet Niyazov — iOS &amp; Flutter Developer</title>
     <meta
       name="description"
-      content="Portfolio of native iOS apps by Daulet Niyazov — Swift, SwiftUI, UIKit, and shipped products on the App Store."
+      content="Daulet Niyazov — mobile developer in Warsaw. I build and ship iOS and Flutter apps end to end: Just To Study AI, AnotherLife and Friscora. Swift, SwiftUI, UIKit, Flutter, Firebase."
     />
-    <meta name="theme-color" content="#f5f5f7" />
-    <meta property="og:title" content="Daulet Niyazov — iOS Developer" />
+    <meta name="author" content="Daulet Niyazov" />
+    <meta name="theme-color" content="#f4f3ef" />
+    <link rel="canonical" href="https://niyazovdaulet.github.io/portfolio/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Daulet Niyazov — iOS &amp; Flutter Developer" />
     <meta
       property="og:description"
-      content="Swift & SwiftUI iOS apps — finance, habits, discovery, and more."
+      content="Mobile apps shipped end to end — architecture, interface, App Store release and everything after it."
     />
-    <meta property="og:type" content="website" />
-    <meta
-      property="og:image"
-      content="https://niyazovdaulet.github.io/portfolio/assets/images/hero.png"
+    <meta property="og:url" content="https://niyazovdaulet.github.io/portfolio/" />
+    <meta property="og:image" content="https://niyazovdaulet.github.io/portfolio/assets/media/jts-poster.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2315140f'/%3E%3Ctext x='16' y='21' font-family='monospace' font-size='13' fill='%23d4421f' text-anchor='middle'%3EDN%3C/text%3E%3C/svg%3E" />
+    <link rel="apple-touch-icon" href="assets/img/icons/jts.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400..700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
     />
-    <link rel="stylesheet" href="assets/css/style.css?v=a8009d6" />
+    <link rel="stylesheet" href="assets/css/site.css?v=9" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Daulet Niyazov",
+        "jobTitle": "iOS & Flutter Developer",
+        "email": "mailto:17niyazov@gmail.com",
+        "url": "https://niyazovdaulet.github.io/portfolio/",
+        "address": { "@type": "PostalAddress", "addressLocality": "Warsaw", "addressCountry": "PL" },
+        "alumniOf": "Vistula University, Warsaw",
+        "knowsAbout": ["Swift", "SwiftUI", "UIKit", "Flutter", "Dart", "Firebase", "App Store Connect"],
+        "sameAs": [
+          "https://github.com/niyazovdaulet",
+          "https://www.linkedin.com/in/dauletniyazov/"
+        ]
+      }
+    </script>
   </head>
+
   <body>
     <a class="skip" href="#main">Skip to content</a>
 
-    <header class="site-header">
-      <div class="inner">
-        <button
-          type="button"
-          class="menu-toggle"
-          id="menuToggle"
-          aria-expanded="false"
-          aria-controls="navDrawer"
-          aria-label="Open menu"
-        >
-          <span class="bars" aria-hidden="true">
-            <span></span><span></span><span></span>
-          </span>
-        </button>
+    <header class="mast" data-mast>
+      <div class="shell mast__bar">
+        <a class="mast__mark" href="#top"><b>DN</b> Daulet Niyazov <span>/ Mobile</span></a>
+
+        <nav class="mast__nav" aria-label="Sections">
+          <a href="#jts" data-navlink>Just To Study</a>
+          <a href="#anotherlife" data-navlink>AnotherLife</a>
+          <a href="#friscora" data-navlink>Friscora</a>
+          <a href="#index" data-navlink>Index</a>
+          <a href="#craft" data-navlink>Craft</a>
+        </nav>
+
+        <a class="mast__cta" href="#contact"><span class="pulse" aria-hidden="true"></span> Open to roles</a>
       </div>
+      <div class="progress" data-progress aria-hidden="true"></div>
     </header>
 
-    <div class="nav-overlay" id="navOverlay" aria-hidden="true"></div>
-    <nav class="nav-drawer" id="navDrawer" aria-label="Site">
-      <p class="drawer-title">Menu</p>
-      <div class="drawer-nav">
-        <a href="#home" data-close-nav>Home</a>
-        <a href="#friscora" data-close-nav>Friscora</a>
-        <a href="#featured" data-close-nav>Featured</a>
-        <a href="#work" data-close-nav>Projects</a>
-        <a href="#about" data-close-nav>About / Contact</a>
-        <a href="#privacy" data-close-nav>Privacy</a>
-      </div>
-      <div class="drawer-section">
-        <p class="drawer-title">Links</p>
-        <div class="drawer-nav">
-          <a
-            href="https://github.com/niyazovdaulet"
-            target="_blank"
-            rel="noopener noreferrer"
-            >GitHub</a
-          >
-          <a
-            href="https://www.linkedin.com/in/dauletniyazov/"
-            target="_blank"
-            rel="noopener noreferrer"
-            >LinkedIn</a
-          >
-          <a href="mailto:17niyazov@gmail.com">Email</a>
-          <a href="assets/cv.pdf" download>Download CV</a>
-        </div>
-      </div>
-    </nav>
-
     <main id="main">
-      <section class="hero" id="home">
-        <div class="hero-content">
-          <div class="hero-photo">
-            <img
-              src="assets/images/hero.png"
-              alt="Daulet Niyazov"
-              width="320"
-              height="320"
-              fetchpriority="high"
-            />
+      <!-- ============ HERO ============ -->
+      <section class="hero" id="top">
+        <div class="hero__grid" aria-hidden="true"></div>
+        <div class="shell hero__inner">
+          <div>
+            <p class="eyebrow" data-reveal>iOS &middot; Flutter &mdash; Warsaw, Poland</p>
+
+            <h1 class="hero__name" data-reveal style="--d: 60ms">
+              <span>Daulet</span><span>Niyazov</span>
+            </h1>
+
+            <p class="hero__lead" data-reveal style="--d: 140ms">
+              I build and ship mobile apps <em>end to end</em> &mdash; architecture, interface,
+              the App Store release, and all the unglamorous work that keeps them alive afterwards.
+            </p>
+
+            <p class="hero__now" data-reveal style="--d: 200ms">
+              <span class="pulse" aria-hidden="true"></span>
+              <span><b>Now</b> &mdash; building the iOS and Android apps for Just To Study AI</span>
+            </p>
+
+            <div class="hero__actions" data-reveal style="--d: 260ms">
+              <a class="btn btn--solid" href="#jts">
+                See the work
+                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M8 2v12M3 9l5 5 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </a>
+              <a class="btn btn--ghost" href="assets/cv.pdf" download>Download CV</a>
+              <a class="btn btn--ghost" href="mailto:17niyazov@gmail.com">Email me</a>
+            </div>
           </div>
-          <h1>Daulet Niyazov</h1>
-          <p class="role">iOS Developer</p>
-          <p class="lede">
-            I build native iOS apps with Swift and SwiftUI—clear interfaces,
-            solid architecture, and privacy-conscious design.
-          </p>
-          <p class="lede">
-            From finance and habits to discovery tools, I ship products end to
-            end and maintain the details that make them feel polished.
-          </p>
-          <div class="hero-actions">
-            <a
-              class="btn-outline"
-              href="https://apps.apple.com/us/app/anotherlife-habit-tracker/id6752122842"
-              target="_blank"
-              rel="noopener noreferrer"
-              >App Store</a
-            >
-            <a
-              class="btn-outline"
-              href="https://github.com/niyazovdaulet"
-              target="_blank"
-              rel="noopener noreferrer"
-              >GitHub</a
-            >
-            <a
-              class="btn-outline"
-              href="https://www.linkedin.com/in/dauletniyazov/"
-              target="_blank"
-              rel="noopener noreferrer"
-              >LinkedIn</a
-            >
+
+          <div class="hero__stage" data-reveal style="--d: 180ms">
+            <div class="device hero__device">
+              <div class="device__screen">
+                <video
+                  src="assets/media/jts-preview.mp4?v=3"
+                  poster="assets/media/jts-poster.jpg?v=3"
+                  autoplay
+                  muted
+                  loop
+                  playsinline
+                  preload="metadata"
+                  aria-label="Just To Study AI — app preview"
+                ></video>
+                <div class="device__glare" aria-hidden="true"></div>
+                <div class="device__island" aria-hidden="true"></div>
+              </div>
+              <p class="hero__caption">
+                <img src="assets/img/icons/jts.png" alt="" width="18" height="18" />
+                Just To Study AI &mdash; live
+              </p>
+            </div>
           </div>
+        </div>
+
+        <!-- ============ LEDGER ============ -->
+        <div class="shell ledger" data-reveal>
+          <dl>
+            <div class="ledger__row">
+              <dt>Live on the stores</dt>
+              <dd>Just To Study AI <i>&mdash;</i> App Store &amp; Google Play <i>&middot;</i> AnotherLife <i>&mdash;</i> App Store</dd>
+            </div>
+            <div class="ledger__row">
+              <dt>Platforms</dt>
+              <dd>iOS <i>&middot;</i> iPadOS <i>&middot;</i> Android</dd>
+            </div>
+            <div class="ledger__row">
+              <dt>Shipped in</dt>
+              <dd>English <i>&middot;</i> Русский <i>&middot;</i> Қазақша <i>&middot;</i> Polski</dd>
+            </div>
+            <div class="ledger__row">
+              <dt>Core stack</dt>
+              <dd>Swift <i>&middot;</i> SwiftUI <i>&middot;</i> UIKit <i>&middot;</i> Flutter <i>&middot;</i> Firebase <i>&middot;</i> Core Data</dd>
+            </div>
+            <div class="ledger__row">
+              <dt>Release work I own</dt>
+              <dd>App Store Connect <i>&middot;</i> TestFlight <i>&middot;</i> in-app purchases &amp; subscriptions <i>&middot;</i> privacy manifests <i>&middot;</i> review responses</dd>
+            </div>
+            <div class="ledger__row">
+              <dt>Based</dt>
+              <dd>Warsaw, Poland <i>&mdash;</i> open to relocation</dd>
+            </div>
+          </dl>
         </div>
       </section>
 
-      <div class="wave-wrap" aria-hidden="true">
-        <svg viewBox="0 0 1440 48" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-          <path
-            fill="#f5f5f7"
-            d="M0,32 C240,8 480,56 720,28 C960,0 1200,40 1440,24 L1440,48 L0,48 Z"
-          />
-        </svg>
-      </div>
-
-      <p class="scroll-hint">
-        <a href="#friscora">
-          portfolio
-          <span class="chev" aria-hidden="true"></span>
-        </a>
-      </p>
-
-      <section class="section friscora-spotlight" id="friscora" aria-labelledby="friscora-heading">
-        <div class="section-head section-head--wide">
-          <p class="eyebrow">Flagship</p>
-          <h2 id="friscora-heading">Friscora</h2>
-          <p class="section-lead">
-            Personal finance and work schedule for iPhone—income, expenses, goals, analytics, optional
-            bank statement import with on-device rule-based categorization, and optional schedule sharing
-            backed by Firebase.
-          </p>
-        </div>
-
-        <div class="friscora-layout">
-          <div class="friscora-video">
-            <div class="spotlight-video-crop">
-              <video
-                controls
-                playsinline
-                preload="metadata"
-                width="1280"
-                height="720"
-                poster="assets/images/projects/friscora/1.png"
-                aria-label="Screen recording of the Friscora app"
-              >
-                <source src="assets/media/friscora-demo.m4v" type="video/mp4" />
-                Your browser does not support embedded video. Try Safari or Chrome, or open the
-                <a href="https://github.com/niyazovdaulet/Friscora---Financial-Budget-App">GitHub repo</a>.
-              </video>
-            </div>
-          </div>
-          <aside class="friscora-aside" aria-labelledby="friscora-aside-title">
-            <h3 id="friscora-aside-title" class="friscora-aside-title">Built for clarity</h3>
-            <p>
-              Native <strong>SwiftUI</strong> with an MVVM-oriented structure, <strong>iOS 18+</strong>,
-              local-first data with optional <strong>iCloud Key-Value</strong>, and Firebase only where
-              the product needs it (schedule sharing, feedback)—not as a generic “AI backend.”
-            </p>
-            <p>
-              Statement categorization is deterministic on device; the codebase does not ship an
-              in-app LLM or cloud ML over your transactions.
-            </p>
-            <div class="badge-row">
-              <span class="badge">SwiftUI</span>
-              <span class="badge">MVVM</span>
-              <span class="badge">iOS 18</span>
-              <span class="badge">Firebase</span>
-              <span class="badge">Unit tests</span>
-            </div>
-            <div class="friscora-actions">
-              <a
-                class="btn-github"
-                href="https://github.com/niyazovdaulet/Friscora---Financial-Budget-App"
-                target="_blank"
-                rel="noopener noreferrer"
-                ><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-                GitHub</a
-              >
-              <span class="btn-appstore-badge btn-appstore-badge--soon" aria-label="Coming soon on the App Store">
-                <svg class="btn-appstore-badge__apple" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
-                  <path d="M18.546,12.763c0.024-1.87,1.004-3.597,2.597-4.576c-1.009-1.442-2.64-2.323-4.399-2.378c-1.851-0.194-3.645,1.107-4.588,1.107c-0.961,0-2.413-1.088-3.977-1.056C6.122,5.927,4.25,7.068,3.249,8.867c-2.131,3.69-0.542,9.114,1.5,12.097c1.022,1.461,2.215,3.092,3.778,3.035c1.529-0.063,2.1-0.975,3.945-0.975c1.828,0,2.364,0.975,3.958,0.938c1.64-0.027,2.674-1.467,3.66-2.942c0.734-1.041,1.299-2.191,1.673-3.408C19.815,16.788,18.548,14.879,18.546,12.763z"/>
-                  <path d="M15.535,3.847C16.429,2.773,16.87,1.393,16.763,0c-1.366,0.144-2.629,0.797-3.535,1.829c-0.895,1.019-1.349,2.351-1.261,3.705C13.352,5.548,14.667,4.926,15.535,3.847z"/>
-                </svg>
-                <span class="btn-appstore-badge__text">
-                  <span class="btn-appstore-badge__kicker">Coming soon on</span>
-                  <span class="btn-appstore-badge__title">App Store</span>
-                </span>
+      <!-- ============ THEATER 01 — JUST TO STUDY ============ -->
+      <section
+        class="theater"
+        id="jts"
+        data-theater
+        style="--accent: #b78bff; --ground: #140d26; --ground-2: #1d1338"
+        aria-labelledby="jts-h"
+      >
+        <div class="shell">
+          <div class="th-head">
+            <div class="th-head__top" data-reveal>
+              <img class="th-head__icon" src="assets/img/icons/jts.png" alt="" width="56" height="56" />
+              <span class="th-head__no">01</span>
+              <span class="th-head__id">
+                <h2 id="jts-h">Just To Study AI</h2>
+                <p>Flutter &middot; iOS + Android &middot; sole mobile developer</p>
               </span>
-              <a class="btn-muted" href="https://niyazovdaulet.github.io/Friscora-Landing/" target="_blank" rel="noopener noreferrer">Landing</a>
-              <a class="btn-muted" href="https://niyazovdaulet.github.io/Friscora-Support/" target="_blank" rel="noopener noreferrer">Support</a>
+              <span class="th-head__links">
+                <a class="btn btn--on-dark-solid" href="https://apps.apple.com/kz/app/just-to-study-ai/id6826559322" target="_blank" rel="noopener">App&nbsp;Store</a>
+                <a class="btn btn--on-dark" href="https://play.google.com/store/apps/details?id=kz.justtostudy.app" target="_blank" rel="noopener">Google&nbsp;Play</a>
+              </span>
             </div>
-          </aside>
-        </div>
 
-        <div
-          class="spotlight-gallery"
-          data-spotlight-gallery
-          data-spotlight-autoplay-ms="8500"
-          aria-label="Friscora screenshots"
-        >
-          <div class="spotlight-showcase spotlight-showcase--friscora">
-            <div class="spotlight-showcase__ambient" aria-hidden="true"></div>
-            <div class="spotlight-showcase__shell">
-              <button type="button" class="spotlight-showcase__fab spotlight-showcase__fab--prev" aria-label="Previous screenshot">
-                <span aria-hidden="true"></span>
-              </button>
-              <div class="spotlight-showcase__stage-wrap">
-                <div class="spotlight-showcase__stage">
-                  <ul class="spotlight-showcase__track" role="list">
-                    <li
-                      class="spotlight-showcase__slide"
-                      data-glow-a="#6b4cff"
-                      data-glow-b="#12081f"
-                      data-kicker="Your money, at a glance"
-                      data-title="Know where every penny goes."
-                      data-desc="Balance, spending, and insights in one calm dashboard."
-                    >
-                      <button type="button" class="spotlight-showcase__device" aria-label="Open fullscreen: Friscora dashboard">
-                        <span class="spotlight-showcase__bezel" aria-hidden="true">
-                          <span class="spotlight-showcase__island"></span>
-                          <span class="spotlight-showcase__screen">
-                            <img
-                              src="assets/images/projects/friscora/1.png"
-                              alt="Friscora dashboard with balance and categories"
-                              width="400"
-                              height="867"
-                              decoding="async"
-                              fetchpriority="high"
-                            />
-                          </span>
-                        </span>
-                      </button>
-                    </li>
-                    <li
-                      class="spotlight-showcase__slide"
-                      data-glow-a="#4a6cf7"
-                      data-glow-b="#05070a"
-                      data-kicker="Log in seconds"
-                      data-title="Add any transaction fast."
-                      data-desc="Expense, income, or goals—captured with a focused flow."
-                    >
-                      <button type="button" class="spotlight-showcase__device" aria-label="Open fullscreen: Friscora add transaction">
-                        <span class="spotlight-showcase__bezel" aria-hidden="true">
-                          <span class="spotlight-showcase__island"></span>
-                          <span class="spotlight-showcase__screen">
-                            <img
-                              src="assets/images/projects/friscora/2.png"
-                              alt="Friscora add transaction screen"
-                              width="400"
-                              height="867"
-                              decoding="async"
-                              loading="lazy"
-                            />
-                          </span>
-                        </span>
-                      </button>
-                    </li>
-                    <li
-                      class="spotlight-showcase__slide"
-                      data-glow-a="#c42a3a"
-                      data-glow-b="#1a0508"
-                      data-kicker="Understand your spending"
-                      data-title="Spending made visual."
-                      data-desc="Charts and category totals that stay easy to read at a glance."
-                    >
-                      <button type="button" class="spotlight-showcase__device" aria-label="Open fullscreen: Friscora analytics">
-                        <span class="spotlight-showcase__bezel" aria-hidden="true">
-                          <span class="spotlight-showcase__island"></span>
-                          <span class="spotlight-showcase__screen">
-                            <img
-                              src="assets/images/projects/friscora/3.png"
-                              alt="Friscora analytics with spending by category"
-                              width="400"
-                              height="867"
-                              decoding="async"
-                              loading="lazy"
-                            />
-                          </span>
-                        </span>
-                      </button>
-                    </li>
-                    <li
-                      class="spotlight-showcase__slide"
-                      data-glow-a="#2ee6a6"
-                      data-glow-b="#042018"
-                      data-kicker="Never miss a payment"
-                      data-title="Plan ahead, stress less."
-                      data-desc="Recurring transactions on a calendar built around your rhythm."
-                    >
-                      <button type="button" class="spotlight-showcase__device" aria-label="Open fullscreen: Friscora schedule">
-                        <span class="spotlight-showcase__bezel" aria-hidden="true">
-                          <span class="spotlight-showcase__island"></span>
-                          <span class="spotlight-showcase__screen">
-                            <img
-                              src="assets/images/projects/friscora/4.png"
-                              alt="Friscora schedule calendar"
-                              width="400"
-                              height="867"
-                              decoding="async"
-                              loading="lazy"
-                            />
-                          </span>
-                        </span>
-                      </button>
-                    </li>
-                  </ul>
+            <div class="th-head__cols">
+              <div data-reveal>
+                <p class="th-head__claim">An English school that fits <em>in a phone call.</em></p>
+              </div>
+              <div data-reveal style="--d: 100ms">
+                <p>
+                  Just To Study is a language school in Kazakhstan. I write the mobile client that their
+                  students actually use: a Flutter app for iPhone, iPad and Android where you hold a live
+                  voice conversation with an AI tutor, follow a CEFR plan built from a placement test, and
+                  practise every skill at your own level.
+                </p>
+                <p>
+                  I own the mobile side end to end &mdash; architecture, screens, localisation, in-app
+                  purchases, the release scripts and the store listings &mdash; against an existing backend
+                  and a second Flutter app for the school&rsquo;s own staff.
+                </p>
+                <ul class="chips">
+                  <li>Flutter</li><li>Dart</li><li>Live audio</li><li>IAP &times; 2 stores</li>
+                  <li>ru / en / kk</li><li>Light + dark</li><li>iPhone + iPad</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- reel -->
+          <div class="reel" data-reel>
+            <div class="reel__stage">
+              <div class="device">
+                <div class="device__screen" data-stage>
+                  <img data-i="1" class="is-on" src="assets/img/shots/jts/01.jpg" alt="Live voice call with the AI tutor Dexter, showing a timer, transcript bubbles and a waveform" width="820" height="1782" />
+                  <img data-i="2" src="assets/img/shots/jts/02.jpg" alt="Home screen with the CEFR route from B1 to C1 and today&rsquo;s three tasks" width="820" height="1782" loading="lazy" />
+                  <img data-i="3" src="assets/img/shots/jts/03.jpg" alt="Tutor picker with three AI characters" width="820" height="1782" loading="lazy" />
+                  <img data-i="4" src="assets/img/shots/jts/04.jpg" alt="Speaking practice screen" width="820" height="1782" loading="lazy" />
+                  <img data-i="5" src="assets/img/shots/jts/05.jpg" alt="IELTS preparation hub" width="820" height="1782" loading="lazy" />
+                  <img data-i="6" src="assets/img/shots/jts/06.jpg" alt="Luna, the in-app assistant" width="820" height="1782" loading="lazy" />
+                  <div class="device__glare" aria-hidden="true"></div>
+                  <div class="device__island" aria-hidden="true"></div>
                 </div>
               </div>
-              <button type="button" class="spotlight-showcase__fab spotlight-showcase__fab--next" aria-label="Next screenshot">
-                <span aria-hidden="true"></span>
-              </button>
             </div>
-            <div class="spotlight-showcase__caption" aria-live="polite">
-              <p class="spotlight-showcase__kicker"></p>
-              <h3 class="spotlight-showcase__title"></h3>
-              <p class="spotlight-showcase__desc"></p>
-            </div>
-            <div class="spotlight-showcase__chrome-foot">
-              <div class="spotlight-showcase__progress" aria-hidden="true">
-                <div class="spotlight-showcase__progress-fill"></div>
-              </div>
-              <div class="spotlight-showcase__ticks" role="tablist" aria-label="Choose screenshot"></div>
+
+            <div class="reel__beats">
+              <article class="beat" data-shot="1">
+                <span class="beat__no">Beat 01 &mdash; Speaking</span>
+                <h3>A real phone call with a tutor who isn&rsquo;t there</h3>
+                <p>
+                  A live audio session with push-to-talk, a running transcript and a character on the other
+                  end. Turn-taking is the whole product here: if the tutor talks over you or leaves a beat
+                  of dead air, nobody opens the app twice.
+                </p>
+                <p>
+                  The call screen also has to survive the real world &mdash; a lock, a phone call, a lost
+                  connection &mdash; and come back without losing the conversation.
+                </p>
+              </article>
+
+              <article class="beat" data-shot="2">
+                <span class="beat__no">Beat 02 &mdash; Direction</span>
+                <h3>One plan, not an endless feed of lessons</h3>
+                <p>
+                  A placement test sets the level, and the home screen answers one question before anything
+                  else renders: <em>what do I do today?</em> A CEFR route, a deadline the student sets
+                  themselves, and three tasks &mdash; speak, lesson, workbook.
+                </p>
+              </article>
+
+              <article class="beat" data-shot="3">
+                <span class="beat__no">Beat 03 &mdash; Character</span>
+                <h3>Three tutors, three voices</h3>
+                <p>
+                  Dexter, Luna and Spark each change the voice, the pace and the persona of the whole
+                  session. They are the thing no competitor has, so the picker is treated as a first-class
+                  screen rather than a settings row.
+                </p>
+              </article>
+
+              <article class="beat" data-shot="4">
+                <span class="beat__no">Beat 04 &mdash; Depth</span>
+                <h3>Every skill, gated by level</h3>
+                <p>
+                  Speaking, listening, reading, writing, grammar and vocabulary, each colour-coded and
+                  unlocked against the student&rsquo;s CEFR level, plus situation drills for cafés, airports and
+                  job interviews.
+                </p>
+              </article>
+
+              <article class="beat" data-shot="5">
+                <span class="beat__no">Beat 05 &mdash; Exams</span>
+                <h3>IELTS turned into a daily habit</h3>
+                <p>
+                  A guide, mock tests and a &ldquo;today&rdquo; view, so exam prep behaves like the rest of the app
+                  instead of a separate product bolted on the side.
+                </p>
+              </article>
+
+              <article class="beat" data-shot="6">
+                <span class="beat__no">Beat 06 &mdash; Assistance</span>
+                <h3>An assistant that sits on top of everything</h3>
+                <p>
+                  Luna is reachable from any tab by voice or text. It answers in the interface language, and
+                  the whole app ships in Russian, English and Kazakh &mdash; including the store copy and
+                  the screenshots.
+                </p>
+              </article>
             </div>
           </div>
+
+          <!-- hard parts -->
+          <div class="notes" data-reveal>
+            <div class="note">
+              <span class="note__tag">Release safety</span>
+              <h4>A store build can never ship on mock data</h4>
+              <p>
+                Debug and profile builds default to a mock environment with no HTTP client at all. Release
+                builds are pinned to production, so the failure mode that ends careers &mdash; shipping a
+                binary pointed at a fake backend &mdash; is closed off at compile time, not by discipline.
+              </p>
+            </div>
+            <div class="note">
+              <span class="note__tag">Release process</span>
+              <h4>One script, or no release</h4>
+              <p>
+                Releases go through a single script that refuses a dirty tree or a reused build number, runs
+                the tests, builds the IPA and uploads to App Store Connect. Building by hand for the store
+                is not a supported path.
+              </p>
+            </div>
+            <div class="note">
+              <span class="note__tag">Second surface</span>
+              <h4>A native client for the school&rsquo;s staff</h4>
+              <p>
+                A separate Flutter app over the same admin API, including a CRM module of roughly ten
+                thousand lines &mdash; deals kanban, an omnichannel inbox, pipelines and lead control
+                &mdash; with a signed-in WebView fallback for routes not yet ported.
+              </p>
+            </div>
+          </div>
+
+          <dl class="spec" data-reveal>
+            <div class="spec__row">
+              <dt>What I own</dt>
+              <dd>Both Flutter apps &mdash; architecture, screens, state, localisation, store assets and releases</dd>
+            </div>
+            <div class="spec__row">
+              <dt>Platforms</dt>
+              <dd>iPhone and iPad (iOS 15+), Android &mdash; portrait-locked, light and dark</dd>
+            </div>
+            <div class="spec__row">
+              <dt>Scale</dt>
+              <dd>~590 Dart files in the student app, plus a staff app with a 17-file CRM module</dd>
+            </div>
+            <div class="spec__row">
+              <dt>Commerce</dt>
+              <dd>In-app purchases and subscriptions on both the App Store and Google Play, with a demo tier and paywall</dd>
+            </div>
+            <div class="spec__row">
+              <dt>Security</dt>
+              <dd>Access and refresh tokens in secure storage; locale and session state in shared preferences</dd>
+            </div>
+            <div class="spec__row">
+              <dt>Store craft</dt>
+              <dd>Screenshot sets and App Store preview videos for iPhone and iPad, produced in three languages</dd>
+            </div>
+          </dl>
         </div>
       </section>
 
-      <section class="section friscora-spotlight" id="featured" aria-labelledby="featured-heading">
-        <div class="section-head section-head--wide">
-          <p class="eyebrow">Featured</p>
-          <h2 id="featured-heading">AnotherLife</h2>
-          <p class="section-lead">
-            Habit tracking on the App Store—clarity, streaks, stats, challenges, and leaderboards—with
-            Firebase-backed sync so progress stays with you across devices.
-          </p>
-        </div>
+      <!-- ============ THEATER 02 — ANOTHERLIFE ============ -->
+      <section
+        class="theater"
+        id="anotherlife"
+        data-theater
+        style="--accent: #e8b14b; --ground: #0d0b07; --ground-2: #16120a"
+        aria-labelledby="al-h"
+      >
+        <div class="shell">
+          <div class="th-head">
+            <div class="th-head__top" data-reveal>
+              <img class="th-head__icon" src="assets/img/icons/anotherlife.png" alt="" width="56" height="56" loading="lazy" />
+              <span class="th-head__no">02</span>
+              <span class="th-head__id">
+                <h2 id="al-h">AnotherLife</h2>
+                <p>Swift &middot; SwiftUI &middot; solo &mdash; idea to App Store</p>
+              </span>
+              <span class="th-head__links">
+                <a class="btn btn--on-dark-solid" href="https://apps.apple.com/us/app/anotherlife-habit-tracker/id6752122842" target="_blank" rel="noopener">App&nbsp;Store</a>
+                <a class="btn btn--on-dark" href="https://niyazovdaulet.github.io/anotherlife-landing/" target="_blank" rel="noopener">Landing</a>
+              </span>
+            </div>
 
-        <div class="friscora-layout">
-          <div class="friscora-video">
-            <div class="spotlight-video-crop">
-              <video
-                controls
-                playsinline
-                preload="metadata"
-                width="1280"
-                height="720"
-                poster="assets/images/projects/anotherlife/1.webp"
-                aria-label="Screen recording of the AnotherLife app"
-              >
-                <source src="assets/media/anotherlife-demo.m4v" type="video/mp4" />
-                Your browser does not support embedded video.
-                <a href="https://github.com/niyazovdaulet/AnotherLife">Open the AnotherLife repo</a>.
-              </video>
+            <div class="th-head__cols">
+              <div data-reveal>
+                <p class="th-head__claim">My own app, <em>all the way</em> to the store.</p>
+              </div>
+              <div data-reveal style="--d: 100ms">
+                <p>
+                  A habit tracker I designed, built, shipped and still maintain &mdash; published on
+                  13 January 2026 and used by people in Poland and Kazakhstan. Everything on this one is
+                  mine: the SwiftUI architecture, the Firebase backend, the subscription, the privacy
+                  policy, the App Store creative and the replies to review feedback.
+                </p>
+                <p>
+                  It is the project where I learned what &ldquo;shipped&rdquo; actually costs after the build succeeds.
+                </p>
+                <ul class="chips">
+                  <li>SwiftUI</li><li>Firebase Auth</li><li>Firestore</li><li>Offline-first</li>
+                  <li>WidgetKit</li><li>Subscriptions</li><li>DSA compliance</li>
+                </ul>
+              </div>
             </div>
           </div>
-          <aside class="friscora-aside" aria-labelledby="anotherlife-aside-title">
-            <h3 id="anotherlife-aside-title" class="friscora-aside-title">Habits that stick</h3>
-            <p>
-              Built with <strong>SwiftUI</strong> and <strong>MVVM</strong>, with a modern UI, insights,
-              and long-term engagement in mind. The open README highlights core persistence patterns
-              alongside shipped features like challenges and leaderboards.
-            </p>
-            <p>
-              Available on the App Store with optional premium tools; works offline and syncs when
-              you reconnect.
-            </p>
-            <div class="badge-row">
-              <span class="badge">SwiftUI</span>
-              <span class="badge">MVVM</span>
-              <span class="badge">App Store</span>
-              <span class="badge">Firebase</span>
-            </div>
-            <div class="friscora-actions">
-              <a
-                class="btn-github"
-                href="https://github.com/niyazovdaulet/AnotherLife"
-                target="_blank"
-                rel="noopener noreferrer"
-                ><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-                GitHub</a
-              >
-              <a
-                class="btn-appstore-badge"
-                href="https://apps.apple.com/us/app/anotherlife-habit-tracker/id6752122842"
-                target="_blank"
-                rel="noopener noreferrer"
-                ><svg class="btn-appstore-badge__apple" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
-                  <path d="M18.546,12.763c0.024-1.87,1.004-3.597,2.597-4.576c-1.009-1.442-2.64-2.323-4.399-2.378c-1.851-0.194-3.645,1.107-4.588,1.107c-0.961,0-2.413-1.088-3.977-1.056C6.122,5.927,4.25,7.068,3.249,8.867c-2.131,3.69-0.542,9.114,1.5,12.097c1.022,1.461,2.215,3.092,3.778,3.035c1.529-0.063,2.1-0.975,3.945-0.975c1.828,0,2.364,0.975,3.958,0.938c1.64-0.027,2.674-1.467,3.66-2.942c0.734-1.041,1.299-2.191,1.673-3.408C19.815,16.788,18.548,14.879,18.546,12.763z"/>
-                  <path d="M15.535,3.847C16.429,2.773,16.87,1.393,16.763,0c-1.366,0.144-2.629,0.797-3.535,1.829c-0.895,1.019-1.349,2.351-1.261,3.705C13.352,5.548,14.667,4.926,15.535,3.847z"/>
-                </svg>
-                <span class="btn-appstore-badge__text">
-                  <span class="btn-appstore-badge__kicker">Download on the</span>
-                  <span class="btn-appstore-badge__title">App Store</span>
-                </span></a
-              >
-              <a class="btn-muted" href="https://niyazovdaulet.github.io/anotherlife-landing/" target="_blank" rel="noopener noreferrer">Landing</a>
-              <a class="btn-muted" href="https://niyazovdaulet.github.io/anotherlife-support/" target="_blank" rel="noopener noreferrer">Support</a>
-            </div>
-          </aside>
-        </div>
 
-        <div
-          class="spotlight-gallery"
-          data-spotlight-gallery
-          data-spotlight-autoplay-ms="8500"
-          aria-label="AnotherLife screenshots"
-        >
-          <div class="spotlight-showcase spotlight-showcase--anotherlife">
-            <div class="spotlight-showcase__ambient" aria-hidden="true"></div>
-            <div class="spotlight-showcase__shell">
-              <button type="button" class="spotlight-showcase__fab spotlight-showcase__fab--prev" aria-label="Previous screenshot">
-                <span aria-hidden="true"></span>
+          <div class="gallery-block" data-reveal>
+            <div class="gallery">
+              <button class="gallery__item" type="button" data-lightbox="assets/img/shots/anotherlife/01.jpg">
+                <img src="assets/img/shots/anotherlife/01.jpg" alt="AnotherLife App Store screenshot &mdash; Track habits that matter — progress, streaks and daily completion" width="900" height="1947" loading="lazy" />
               </button>
-              <div class="spotlight-showcase__stage-wrap">
-                <div class="spotlight-showcase__stage">
-                  <ul class="spotlight-showcase__track" role="list">
-                    <li
-                      class="spotlight-showcase__slide"
-                      data-glow-a="#6366f1"
-                      data-glow-b="#0f0f12"
-                      data-kicker="Habits that matter"
-                      data-title="Track habits that matter."
-                      data-desc="Progress, streaks, and daily completion without the noise."
-                    >
-                      <button type="button" class="spotlight-showcase__device" aria-label="Open fullscreen: AnotherLife habits">
-                        <span class="spotlight-showcase__bezel" aria-hidden="true">
-                          <span class="spotlight-showcase__island"></span>
-                          <span class="spotlight-showcase__screen">
-                            <img
-                              src="assets/images/projects/anotherlife/1.png"
-                              alt="AnotherLife habit list with streaks"
-                              width="400"
-                              height="867"
-                              decoding="async"
-                              fetchpriority="high"
-                            />
-                          </span>
-                        </span>
-                      </button>
-                    </li>
-                    <li
-                      class="spotlight-showcase__slide"
-                      data-glow-a="#3b82f6"
-                      data-glow-b="#0a0f18"
-                      data-kicker="Week in review"
-                      data-title="Understand your week."
-                      data-desc="Habits, consistency, and momentum in a single weekly report."
-                    >
-                      <button type="button" class="spotlight-showcase__device" aria-label="Open fullscreen: AnotherLife weekly report">
-                        <span class="spotlight-showcase__bezel" aria-hidden="true">
-                          <span class="spotlight-showcase__island"></span>
-                          <span class="spotlight-showcase__screen">
-                            <img
-                              src="assets/images/projects/anotherlife/2.png"
-                              alt="AnotherLife weekly report"
-                              width="400"
-                              height="867"
-                              decoding="async"
-                              loading="lazy"
-                            />
-                          </span>
-                        </span>
-                      </button>
-                    </li>
-                    <li
-                      class="spotlight-showcase__slide"
-                      data-glow-a="#10b981"
-                      data-glow-b="#0c1210"
-                      data-kicker="Stay accountable"
-                      data-title="Structured challenges."
-                      data-desc="Commit to challenges, earn points, and keep streaks honest."
-                    >
-                      <button type="button" class="spotlight-showcase__device" aria-label="Open fullscreen: AnotherLife challenge">
-                        <span class="spotlight-showcase__bezel" aria-hidden="true">
-                          <span class="spotlight-showcase__island"></span>
-                          <span class="spotlight-showcase__screen">
-                            <img
-                              src="assets/images/projects/anotherlife/3.png"
-                              alt="AnotherLife daily coding challenge"
-                              width="400"
-                              height="867"
-                              decoding="async"
-                              loading="lazy"
-                            />
-                          </span>
-                        </span>
-                      </button>
-                    </li>
-                    <li
-                      class="spotlight-showcase__slide"
-                      data-glow-a="#f59e0b"
-                      data-glow-b="#12100a"
-                      data-kicker="Reflect with purpose"
-                      data-title="Notes beside every habit."
-                      data-desc="Capture how you felt so growth stays human, not just numeric."
-                    >
-                      <button type="button" class="spotlight-showcase__device" aria-label="Open fullscreen: AnotherLife notes">
-                        <span class="spotlight-showcase__bezel" aria-hidden="true">
-                          <span class="spotlight-showcase__island"></span>
-                          <span class="spotlight-showcase__screen">
-                            <img
-                              src="assets/images/projects/anotherlife/4.png"
-                              alt="AnotherLife notes grouped by habit"
-                              width="400"
-                              height="867"
-                              decoding="async"
-                              loading="lazy"
-                            />
-                          </span>
-                        </span>
-                      </button>
-                    </li>
-                    <li
-                      class="spotlight-showcase__slide"
-                      data-glow-a="#a855f7"
-                      data-glow-b="#0f0818"
-                      data-kicker="Level up"
-                      data-title="Discipline, gamified gently."
-                      data-desc="XP, levels, and challenges that reward showing up—without gimmicks."
-                    >
-                      <button type="button" class="spotlight-showcase__device" aria-label="Open fullscreen: AnotherLife profile">
-                        <span class="spotlight-showcase__bezel" aria-hidden="true">
-                          <span class="spotlight-showcase__island"></span>
-                          <span class="spotlight-showcase__screen">
-                            <img
-                              src="assets/images/projects/anotherlife/5.png"
-                              alt="AnotherLife profile and active challenges"
-                              width="400"
-                              height="867"
-                              decoding="async"
-                              loading="lazy"
-                            />
-                          </span>
-                        </span>
-                      </button>
-                    </li>
-                    <li
-                      class="spotlight-showcase__slide"
-                      data-glow-a="#fb7185"
-                      data-glow-b="#140810"
-                      data-kicker="Celebrate wins"
-                      data-title="Consistency that feels earned."
-                      data-desc="Completion moments that reinforce momentum—then you get back to work."
-                    >
-                      <button type="button" class="spotlight-showcase__device" aria-label="Open fullscreen: AnotherLife celebration">
-                        <span class="spotlight-showcase__bezel" aria-hidden="true">
-                          <span class="spotlight-showcase__island"></span>
-                          <span class="spotlight-showcase__screen">
-                            <img
-                              src="assets/images/projects/anotherlife/6.png"
-                              alt="AnotherLife habit completion celebration"
-                              width="400"
-                              height="867"
-                              decoding="async"
-                              loading="lazy"
-                            />
-                          </span>
-                        </span>
-                      </button>
-                    </li>
-                  </ul>
+              <button class="gallery__item" type="button" data-lightbox="assets/img/shots/anotherlife/02.jpg">
+                <img src="assets/img/shots/anotherlife/02.jpg" alt="AnotherLife App Store screenshot &mdash; Celebrate every win — the habit-completion moment" width="900" height="1947" loading="lazy" />
+              </button>
+              <button class="gallery__item" type="button" data-lightbox="assets/img/shots/anotherlife/03.jpg">
+                <img src="assets/img/shots/anotherlife/03.jpg" alt="AnotherLife App Store screenshot &mdash; Every habit has a story — full day-by-day history" width="900" height="1947" loading="lazy" />
+              </button>
+              <button class="gallery__item" type="button" data-lightbox="assets/img/shots/anotherlife/04.jpg">
+                <img src="assets/img/shots/anotherlife/04.jpg" alt="AnotherLife App Store screenshot &mdash; Context for every habit — notes attached to each one" width="900" height="1947" loading="lazy" />
+              </button>
+              <button class="gallery__item" type="button" data-lightbox="assets/img/shots/anotherlife/05.jpg">
+                <img src="assets/img/shots/anotherlife/05.jpg" alt="AnotherLife App Store screenshot &mdash; Challenges — structured, time-boxed commitments" width="900" height="1947" loading="lazy" />
+              </button>
+              <button class="gallery__item" type="button" data-lightbox="assets/img/shots/anotherlife/06.jpg">
+                <img src="assets/img/shots/anotherlife/06.jpg" alt="AnotherLife App Store screenshot &mdash; Analytics — completion rate and trends over 30 days" width="900" height="1947" loading="lazy" />
+              </button>
+            </div>
+            <p class="gallery__hint">
+              The App Store creative above is mine too &mdash; concept, copy and layout. Tap any frame to enlarge.
+            </p>
+          </div>
+
+          <div class="notes notes--2" data-reveal>
+            <div class="note">
+              <span class="note__tag">The loop</span>
+              <h4>Streaks that are honest about a missed day</h4>
+              <p>Habits, daily completion, progress rings and streaks, with a calendar that shows the gaps instead of hiding them. The reward moment is deliberately small and fast &mdash; it has to survive being seen several hundred times.</p>
+            </div>
+            <div class="note">
+              <span class="note__tag">Architecture</span>
+              <h4>Offline first, cloud second</h4>
+              <p>The app works with no connection and reconciles to Firestore when one appears, with Firebase authentication behind it. A habit tracker that needs the network to tick a box is a habit tracker people delete.</p>
+            </div>
+            <div class="note">
+              <span class="note__tag">Commerce</span>
+              <h4>A subscription, done properly</h4>
+              <p>In-app purchases and a premium tier through App Store Connect, with the compliance work that comes attached: privacy policy, DSA trader requirements, data handling disclosures and a support page that answers real emails.</p>
+            </div>
+            <div class="note">
+              <span class="note__tag">Retention</span>
+              <h4>Challenges, leaderboards and widgets</h4>
+              <p>Public challenges with a start and end date, leaderboards, an analytics view, and Home Screen widgets so the day&rsquo;s state is visible without opening the app at all.</p>
+            </div>
+          </div>
+
+          <dl class="spec" data-reveal>
+            <div class="spec__row"><dt>Published</dt><dd>13 January 2026 &mdash; maintained since, with iterations driven by real user behaviour</dd></div>
+            <div class="spec__row"><dt>Stack</dt><dd>Swift, SwiftUI, WidgetKit, Firebase Auth and Firestore, local persistence</dd></div>
+            <div class="spec__row"><dt>Commerce</dt><dd>In-app purchases and subscriptions via App Store Connect</dd></div>
+            <div class="spec__row"><dt>Compliance</dt><dd>Privacy policy, DSA trader status, data-handling disclosures, support channel</dd></div>
+            <div class="spec__row">
+              <dt>Pages</dt>
+              <dd>
+                <a href="https://niyazovdaulet.github.io/anotherlife-privacy/" target="_blank" rel="noopener">Privacy</a> &middot;
+                <a href="https://niyazovdaulet.github.io/anotherlife-support/" target="_blank" rel="noopener">Support</a> &middot;
+                <a href="https://niyazovdaulet.github.io/anotherlife-landing/" target="_blank" rel="noopener">Landing</a>
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <!-- ============ THEATER 03 — FRISCORA ============ -->
+      <section
+        class="theater"
+        id="friscora"
+        data-theater
+        style="--accent: #8fd3b4; --ground: #09161f; --ground-2: #0e2030"
+        aria-labelledby="fr-h"
+      >
+        <div class="shell">
+          <div class="th-head">
+            <div class="th-head__top" data-reveal>
+              <img class="th-head__icon" src="assets/img/icons/friscora.png" alt="" width="56" height="56" loading="lazy" />
+              <span class="th-head__no">03</span>
+              <span class="th-head__id">
+                <h2 id="fr-h">Friscora</h2>
+                <p>Swift &middot; SwiftUI &middot; in TestFlight</p>
+              </span>
+              <span class="th-head__links">
+                <a class="btn btn--on-dark" href="https://niyazovdaulet.github.io/Friscora-Landing/" target="_blank" rel="noopener">Landing</a>
+                <a class="btn btn--on-dark" href="https://github.com/niyazovdaulet" target="_blank" rel="noopener">GitHub</a>
+              </span>
+            </div>
+
+            <div class="th-head__cols">
+              <div data-reveal>
+                <p class="th-head__claim">Money software that <em>refuses to guess.</em></p>
+              </div>
+              <div data-reveal style="--d: 100ms">
+                <p>
+                  A personal finance app for people paid by the shift: income, expenses, goals and
+                  analytics, plus a work schedule that projects the salary it will produce. It imports bank
+                  statements and categorises them with deterministic rules &mdash; no model, no ML, nothing
+                  in the app that cannot be explained to the person whose money it is.
+                </p>
+                <p>
+                  That restraint is the design. In a finance app, a confident wrong answer is worse than
+                  asking.
+                </p>
+                <ul class="chips">
+                  <li>SwiftUI</li><li>MVVM</li><li>iOS 18</li><li>Statement import</li>
+                  <li>Firebase</li><li>en / kk / pl / ru</li><li>Unit tests</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="reel" data-reel>
+            <div class="reel__stage">
+              <div class="device">
+                <div class="device__screen" data-stage>
+                  <img data-i="1" class="is-on" src="assets/img/shots/friscora/01.jpg" alt="Friscora dashboard with current balance, income, expenses, savings and spending by category" width="820" height="1782" loading="lazy" />
+                  <img data-i="2" src="assets/img/shots/friscora/02.jpg" alt="Friscora analytics screen" width="820" height="1782" loading="lazy" />
+                  <img data-i="3" src="assets/img/shots/friscora/03.jpg" alt="Friscora add-transaction screen" width="820" height="1782" loading="lazy" />
+                  <img data-i="4" src="assets/img/shots/friscora/04.jpg" alt="Friscora work schedule calendar" width="820" height="1782" loading="lazy" />
+                  <div class="device__glare" aria-hidden="true"></div>
+                  <div class="device__island" aria-hidden="true"></div>
                 </div>
               </div>
-              <button type="button" class="spotlight-showcase__fab spotlight-showcase__fab--next" aria-label="Next screenshot">
-                <span aria-hidden="true"></span>
-              </button>
             </div>
-            <div class="spotlight-showcase__caption" aria-live="polite">
-              <p class="spotlight-showcase__kicker"></p>
-              <h3 class="spotlight-showcase__title"></h3>
-              <p class="spotlight-showcase__desc"></p>
+
+            <div class="reel__beats">
+              <article class="beat" data-shot="1">
+                <span class="beat__no">Beat 01 &mdash; The glance</span>
+                <h3>Balance, direction and the damage, in one screen</h3>
+                <p>
+                  Current balance with a trend line, income against expenses, savings, and spending broken
+                  down by category with real proportions &mdash; so the first second of the app tells the
+                  truth rather than a total.
+                </p>
+              </article>
+
+              <article class="beat" data-shot="2">
+                <span class="beat__no">Beat 02 &mdash; Analysis</span>
+                <h3>A month you can actually read</h3>
+                <p>
+                  Monthly summaries and category breakdowns built on Core Data, with the dashboard updating
+                  itself as records change. MVVM with SwiftUI and Combine, so the view layer holds no
+                  business logic worth testing.
+                </p>
+              </article>
+
+              <article class="beat" data-shot="3">
+                <span class="beat__no">Beat 03 &mdash; Import</span>
+                <h3>Statements in, with a confirmation step</h3>
+                <p>
+                  Upload a bank statement, extract the transactions, categorise them with
+                  <code>rule-based</code> logic, then <em>review before anything is saved.</em> Every
+                  category stays editable and every rule is explainable.
+                </p>
+              </article>
+
+              <article class="beat" data-shot="4">
+                <span class="beat__no">Beat 04 &mdash; Shifts</span>
+                <h3>A schedule that forecasts a payslip</h3>
+                <p>
+                  A work calendar with shift markers that projects earnings forward, with optional sharing
+                  between people on the same rota through anonymous Firebase auth and Firestore.
+                </p>
+              </article>
+
+                          </div>
+          </div>
+
+          <dl class="spec" data-reveal>
+            <div class="spec__row"><dt>Started</dt><dd>January 2025 &mdash; in TestFlight, App Store release pending</dd></div>
+            <div class="spec__row"><dt>Stack</dt><dd>Swift 5, SwiftUI, MVVM, Combine, Core Data, UserDefaults and iCloud key-value</dd></div>
+            <div class="spec__row"><dt>Backend</dt><dd>Firebase &mdash; anonymous auth and Firestore, scoped to schedule sharing only</dd></div>
+            <div class="spec__row"><dt>Localisation</dt><dd>English, Қазақша, Polski, Русский &mdash; string catalogues</dd></div>
+            <div class="spec__row"><dt>Quality</dt><dd>Unit tests over the money paths, plus a privacy manifest for App Store review</dd></div>
+            <div class="spec__row"><dt>Deliberately not in it</dt><dd>No on-device LLM, no &ldquo;financial intelligence&rdquo; assistant, no mock-AI layer</dd></div>
+            <div class="spec__row">
+              <dt>Pages</dt>
+              <dd>
+                <a href="https://niyazovdaulet.github.io/Friscora-Landing/" target="_blank" rel="noopener">Landing</a> &middot;
+                <a href="https://niyazovdaulet.github.io/Friscora-Privacy/" target="_blank" rel="noopener">Privacy</a> &middot;
+                <a href="https://niyazovdaulet.github.io/Friscora-Support/" target="_blank" rel="noopener">Support</a>
+              </dd>
             </div>
-            <div class="spotlight-showcase__chrome-foot">
-              <div class="spotlight-showcase__progress" aria-hidden="true">
-                <div class="spotlight-showcase__progress-fill"></div>
+          </dl>
+        </div>
+      </section>
+
+      <!-- ============ INDEX ============ -->
+      <section id="index" aria-labelledby="index-h">
+        <div class="shell">
+          <div class="s-head">
+            <span class="s-head__no">04 &mdash; Index</span>
+            <h2 id="index-h">The rest of the <em>shelf</em></h2>
+            <p>
+              Smaller builds, study projects and clones. Labelled for what they are &mdash; a hiring manager
+              should never have to work out which of these was a bootcamp exercise.
+            </p>
+          </div>
+
+          <ol class="index">
+            <li><details class="idx">
+              <summary class="idx__row">
+                <span class="idx__no">01</span>
+                <span class="idx__name">Filmly</span>
+                <span class="idx__stack">SwiftUI &middot; TMDB &middot; MVVM &middot; Combine</span>
+                <span class="idx__year">Personal</span>
+                <span class="idx__plus" aria-hidden="true"></span>
+              </summary>
+              <div class="idx__inner">
+                <div class="idx__copy">
+                  <p>
+                    A movie discovery app: trending and popular feeds, live search, filtering by year, rating,
+                    genre and country, a &ldquo;surprise me&rdquo; roll, and locally stored favourites.
+                  </p>
+                  <p>
+                    The interesting work is in the unhappy paths &mdash; network monitoring with a real
+                    offline state, pagination, image caching, and retry rather than a spinner that never ends.
+                  </p>
+                  <ul><li>SwiftUI</li><li>MVVM</li><li>URLSession + Combine</li><li>Network framework</li><li>iOS 18.5</li></ul>
+                </div>
+                <div class="idx__shots">
+                  <button type="button" data-lightbox="assets/img/shots/filmly/01.jpg"><img src="assets/img/shots/filmly/01.jpg" alt="Filmly home screen" loading="lazy" width="820" height="1777" /></button>
+                  <button type="button" data-lightbox="assets/img/shots/filmly/02.jpg"><img src="assets/img/shots/filmly/02.jpg" alt="Filmly movie detail" loading="lazy" width="820" height="1777" /></button>
+                  <button type="button" data-lightbox="assets/img/shots/filmly/03.jpg"><img src="assets/img/shots/filmly/03.jpg" alt="Filmly filters" loading="lazy" width="820" height="1777" /></button>
+                </div>
               </div>
-              <div class="spotlight-showcase__ticks" role="tablist" aria-label="Choose screenshot"></div>
-            </div>
+            </details></li>
+
+            <li><details class="idx">
+              <summary class="idx__row">
+                <span class="idx__no">02</span>
+                <span class="idx__name">RecipeBook</span>
+                <span class="idx__stack">UIKit &middot; TheMealDB &middot; Kingfisher</span>
+                <span class="idx__year">Personal</span>
+                <span class="idx__plus" aria-hidden="true"></span>
+              </summary>
+              <div class="idx__inner">
+                <div class="idx__copy">
+                  <p>
+                    A UIKit recipe app with a multi-slide onboarding flow, category browsing, dish detail
+                    with ingredients and measures, YouTube tutorials, sharing and persistent favourites.
+                  </p>
+                  <p>
+                    Written in storyboards and XIBs with custom collection and table view cells &mdash; the
+                    project where I learned the UIKit layer that SwiftUI still sits on top of.
+                  </p>
+                  <ul><li>UIKit</li><li>MVC</li><li>Storyboards + XIBs</li><li>Kingfisher</li><li>CocoaPods</li></ul>
+                </div>
+                <div class="idx__shots">
+                  <button type="button" data-lightbox="assets/img/shots/recipebook/01.jpg"><img src="assets/img/shots/recipebook/01.jpg" alt="RecipeBook home" loading="lazy" width="820" height="1777" /></button>
+                  <button type="button" data-lightbox="assets/img/shots/recipebook/02.jpg"><img src="assets/img/shots/recipebook/02.jpg" alt="RecipeBook category" loading="lazy" width="820" height="1777" /></button>
+                  <button type="button" data-lightbox="assets/img/shots/recipebook/03.jpg"><img src="assets/img/shots/recipebook/03.jpg" alt="RecipeBook detail" loading="lazy" width="820" height="1777" /></button>
+                </div>
+              </div>
+            </details></li>
+
+            <li><details class="idx">
+              <summary class="idx__row">
+                <span class="idx__no">03</span>
+                <span class="idx__name">Weather, rebuilt</span>
+                <span class="idx__stack">SwiftUI &middot; layout &amp; motion study</span>
+                <span class="idx__year">Clone study</span>
+                <span class="idx__plus" aria-hidden="true"></span>
+              </summary>
+              <div class="idx__inner">
+                <div class="idx__copy">
+                  <p>
+                    A rebuild of Apple&rsquo;s Weather app, done to take apart how a first-party app handles
+                    layered scrolling, blur, depth and type at speed.
+                  </p>
+                  <p>
+                    Clones are not products, but copying a great interface by hand is the fastest way I know
+                    to find out how far a default implementation really is from a good one.
+                  </p>
+                  <ul><li>SwiftUI</li><li>Layered scroll</li><li>Materials &amp; blur</li></ul>
+                </div>
+                <div class="idx__shots">
+                  <button type="button" data-lightbox="assets/img/shots/weather/01.jpg"><img src="assets/img/shots/weather/01.jpg" alt="Weather clone main screen" loading="lazy" width="820" height="1777" /></button>
+                  <button type="button" data-lightbox="assets/img/shots/weather/02.jpg"><img src="assets/img/shots/weather/02.jpg" alt="Weather clone detail" loading="lazy" width="820" height="1777" /></button>
+                  <button type="button" data-lightbox="assets/img/shots/weather/03.jpg"><img src="assets/img/shots/weather/03.jpg" alt="Weather clone list" loading="lazy" width="820" height="1777" /></button>
+                </div>
+              </div>
+            </details></li>
+
+            <li><details class="idx">
+              <summary class="idx__row">
+                <span class="idx__no">04</span>
+                <span class="idx__name">Clima</span>
+                <span class="idx__stack">Swift &middot; OpenWeather &middot; CoreLocation</span>
+                <span class="idx__year">Foundations</span>
+                <span class="idx__plus" aria-hidden="true"></span>
+              </summary>
+              <div class="idx__inner">
+                <div class="idx__copy">
+                  <p>
+                    Weather by city or current location, with a delegate-driven networking layer and
+                    Codable parsing. From the London App Brewery bootcamp.
+                  </p>
+                  <ul><li>UIKit</li><li>CoreLocation</li><li>URLSession</li><li>Codable</li></ul>
+                </div>
+                <div class="idx__shots">
+                  <button type="button" data-lightbox="assets/img/shots/clima/01.jpg"><img src="assets/img/shots/clima/01.jpg" alt="Clima" loading="lazy" width="820" height="1777" /></button>
+                  <button type="button" data-lightbox="assets/img/shots/clima/02.jpg"><img src="assets/img/shots/clima/02.jpg" alt="Clima" loading="lazy" width="820" height="1777" /></button>
+                  <button type="button" data-lightbox="assets/img/shots/clima/03.jpg"><img src="assets/img/shots/clima/03.jpg" alt="Clima" loading="lazy" width="820" height="1777" /></button>
+                </div>
+              </div>
+            </details></li>
+
+            <li><details class="idx">
+              <summary class="idx__row">
+                <span class="idx__no">05</span>
+                <span class="idx__name">Todoey</span>
+                <span class="idx__stack">Swift &middot; UIKit &middot; persistence</span>
+                <span class="idx__year">Foundations</span>
+                <span class="idx__plus" aria-hidden="true"></span>
+              </summary>
+              <div class="idx__inner">
+                <div class="idx__copy">
+                  <p>
+                    Categorised to-do lists with local persistence and search &mdash; the project where the
+                    data layer stops being an array in a view controller.
+                  </p>
+                  <ul><li>UIKit</li><li>Table views</li><li>Local persistence</li></ul>
+                </div>
+                <div class="idx__shots">
+                  <button type="button" data-lightbox="assets/img/shots/todoey/01.jpg"><img src="assets/img/shots/todoey/01.jpg" alt="Todoey" loading="lazy" width="820" height="1777" /></button>
+                  <button type="button" data-lightbox="assets/img/shots/todoey/02.jpg"><img src="assets/img/shots/todoey/02.jpg" alt="Todoey" loading="lazy" width="820" height="1777" /></button>
+                  <button type="button" data-lightbox="assets/img/shots/todoey/03.jpg"><img src="assets/img/shots/todoey/03.jpg" alt="Todoey" loading="lazy" width="820" height="1777" /></button>
+                </div>
+              </div>
+            </details></li>
+
+            <li><details class="idx">
+              <summary class="idx__row">
+                <span class="idx__no">06</span>
+                <span class="idx__name">Tipsy</span>
+                <span class="idx__stack">Swift &middot; UIKit &middot; segues &amp; state</span>
+                <span class="idx__year">Foundations</span>
+                <span class="idx__plus" aria-hidden="true"></span>
+              </summary>
+              <div class="idx__inner">
+                <div class="idx__copy">
+                  <p>A bill splitter with tip and party-size controls, passing calculated state between screens.</p>
+                  <ul><li>UIKit</li><li>Auto Layout</li><li>Segues</li></ul>
+                </div>
+                <div class="idx__shots">
+                  <button type="button" data-lightbox="assets/img/shots/tipsy/01.jpg"><img src="assets/img/shots/tipsy/01.jpg" alt="Tipsy" loading="lazy" width="820" height="1777" /></button>
+                  <button type="button" data-lightbox="assets/img/shots/tipsy/02.jpg"><img src="assets/img/shots/tipsy/02.jpg" alt="Tipsy" loading="lazy" width="820" height="1777" /></button>
+                  <button type="button" data-lightbox="assets/img/shots/tipsy/03.jpg"><img src="assets/img/shots/tipsy/03.jpg" alt="Tipsy" loading="lazy" width="820" height="1777" /></button>
+                </div>
+              </div>
+            </details></li>
+
+            <li><details class="idx">
+              <summary class="idx__row">
+                <span class="idx__no">07</span>
+                <span class="idx__name">BMI Calculator</span>
+                <span class="idx__stack">Swift &middot; UIKit &middot; MVC</span>
+                <span class="idx__year">Foundations</span>
+                <span class="idx__plus" aria-hidden="true"></span>
+              </summary>
+              <div class="idx__inner">
+                <div class="idx__copy">
+                  <p>Sliders, a computed result screen and the first proper separation of model from view controller.</p>
+                  <ul><li>UIKit</li><li>MVC</li><li>Auto Layout</li></ul>
+                </div>
+                <div class="idx__shots">
+                  <button type="button" data-lightbox="assets/img/shots/bmi/01.jpg"><img src="assets/img/shots/bmi/01.jpg" alt="BMI Calculator" loading="lazy" width="820" height="1777" /></button>
+                  <button type="button" data-lightbox="assets/img/shots/bmi/02.jpg"><img src="assets/img/shots/bmi/02.jpg" alt="BMI Calculator" loading="lazy" width="820" height="1777" /></button>
+                  <button type="button" data-lightbox="assets/img/shots/bmi/03.jpg"><img src="assets/img/shots/bmi/03.jpg" alt="BMI Calculator" loading="lazy" width="820" height="1777" /></button>
+                </div>
+              </div>
+            </details></li>
+          </ol>
+
+          <p class="index-foot">
+            <b>Also on the shelf, without screenshots:</b> GYMBRO (SwiftUI fitness app structured around MVVM),
+            Flash Chat (Firebase realtime messaging), ByteCoin (currency API), Xylophone, Infinite Dash,
+            ExploreMap and HabitFlow, plus UIKit experiments in custom tab bars, page controls and Sign in
+            with Apple. Source for most of it is on
+            <a href="https://github.com/niyazovdaulet" target="_blank" rel="noopener">GitHub</a>.
+          </p>
+        </div>
+      </section>
+
+      <!-- ============ CRAFT ============ -->
+      <section id="craft" aria-labelledby="craft-h">
+        <div class="shell">
+          <div class="s-head">
+            <span class="s-head__no">05 &mdash; Craft</span>
+            <h2 id="craft-h">What I actually <em>own</em></h2>
+            <p>
+              Not a list of logos. These are the four things I can be handed on day one without supervision,
+              with the evidence sitting above this section.
+            </p>
+          </div>
+        </div>
+
+        <div class="craft">
+          <div class="craft__col" data-reveal>
+            <h3>01 &mdash; Ship</h3>
+            <p>Getting it onto a device that isn&rsquo;t mine.</p>
+            <ul>
+              <li><b>App Store Connect</b> &mdash; listings, builds, phased release</li>
+              <li><b>TestFlight</b> &mdash; internal and external testers</li>
+              <li><b>IAP &amp; subscriptions</b> &mdash; App Store and Google Play</li>
+              <li><b>Review rejections</b> &mdash; read, answered, resolved</li>
+              <li><b>Privacy manifests</b>, DSA trader status, data disclosures</li>
+              <li><b>Release scripts</b> with test gates and version checks</li>
+            </ul>
+          </div>
+
+          <div class="craft__col" data-reveal style="--d: 80ms">
+            <h3>02 &mdash; Build</h3>
+            <p>The code underneath all of it.</p>
+            <ul>
+              <li><b>Swift</b> &mdash; SwiftUI, UIKit, Combine, async/await</li>
+              <li><b>Architecture</b> &mdash; MVVM, MVC, service and persistence boundaries</li>
+              <li><b>Data</b> &mdash; Core Data, UserDefaults, iCloud key-value, secure storage</li>
+              <li><b>Backend</b> &mdash; Firebase Auth, Firestore, REST and JSON</li>
+              <li><b>Flutter &amp; Dart</b> &mdash; two production apps, iOS and Android</li>
+              <li><b>Tooling</b> &mdash; Xcode, Git, CocoaPods, WidgetKit</li>
+            </ul>
+          </div>
+
+          <div class="craft__col" data-reveal style="--d: 160ms">
+            <h3>03 &mdash; Design</h3>
+            <p>Because nobody else was going to.</p>
+            <ul>
+              <li><b>Figma</b> &mdash; certified in UI/UX for web and mobile</li>
+              <li><b>Design systems</b> &mdash; type, colour and spacing scales, light and dark</li>
+              <li><b>App Store creative</b> &mdash; screenshot sets and preview videos</li>
+              <li><b>Motion</b> &mdash; transitions and reward moments that survive repetition</li>
+              <li><b>Landing and policy pages</b> for each shipped app</li>
+            </ul>
+          </div>
+
+          <div class="craft__col" data-reveal style="--d: 240ms">
+            <h3>04 &mdash; Operate</h3>
+            <p>What happens after version 1.0.</p>
+            <ul>
+              <li><b>Localisation</b> &mdash; four languages shipped, including Cyrillic</li>
+              <li><b>QA background</b> &mdash; performance benchmarking, structured test reports, Jira and Confluence</li>
+              <li><b>Support</b> &mdash; real users, real emails, real bug triage</li>
+              <li><b>Iteration</b> on features and UX from observed behaviour</li>
+              <li><b>Compliance habits</b> from years in regulated finance</li>
+            </ul>
           </div>
         </div>
       </section>
 
-      <section class="section" id="work" aria-labelledby="work-heading">
-        <div class="section-head">
-          <h2 id="work-heading">More apps &amp; projects</h2>
-          <p>Additional iOS work—newest first. Each card links to the GitHub repository.</p>
-        </div>
+      <!-- ============ PATH ============ -->
+      <section id="path" aria-labelledby="path-h">
+        <div class="shell">
+          <div class="s-head">
+            <span class="s-head__no">06 &mdash; Path</span>
+            <h2 id="path-h">How I got <em>here</em></h2>
+            <p>
+              I did not start in mobile. I started in compliance and QA, which is where I learned that
+              software has consequences &mdash; and that shipping is a discipline, not an event.
+            </p>
+          </div>
 
-        <div class="cards">
-          <!-- Filmly -->
-          <article class="project-card" id="filmly" style="--card-bg: url(assets/images/projects/filmly/home.png)">
-            <div class="media">
-              <div class="media-grid">
-                <img src="assets/images/projects/filmly/home.png" alt="Filmly home" loading="lazy" width="400" height="867" />
-                <img src="assets/images/projects/filmly/filters.png" alt="Filmly filters" loading="lazy" width="400" height="867" />
-                <img src="assets/images/projects/filmly/detail.png" alt="Filmly movie detail" loading="lazy" width="400" height="867" />
+          <div class="path">
+            <div class="path__item" data-reveal>
+              <div class="path__when">Now</div>
+              <div class="path__what">
+                <h3>Just To Study AI <span>&mdash; mobile developer</span></h3>
+                <p>
+                  Sole developer of the Flutter student app and the staff admin app, for iPhone, iPad and
+                  Android. Architecture, screens, localisation in three languages, in-app purchases on two
+                  stores, release tooling and App Store creative.
+                </p>
               </div>
             </div>
-            <div class="copy">
-              <h3>Filmly</h3>
-              <p>
-                SwiftUI movie discovery with TMDB: trending browse, live search, powerful filters,
-                detail with cast and trailers, favorites in UserDefaults, and resilient networking with
-                Combine.
-              </p>
-              <div class="badge-row">
-                <span class="badge">SwiftUI</span>
-                <span class="badge">MVVM</span>
-                <span class="badge">Combine</span>
-                <span class="badge">TMDB</span>
-                <span class="badge">iOS 18+</span>
-              </div>
-              <div class="card-actions">
-                <a class="btn-github" href="https://github.com/niyazovdaulet/Filmly" target="_blank" rel="noopener noreferrer"
-                  ><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-                  GitHub</a
-                >
-              </div>
-            </div>
-          </article>
 
-          <!-- RecipeBook -->
-          <article class="project-card" id="recipebook" style="--card-bg: url(assets/images/projects/recipebook/1.png)">
-            <div class="media">
-              <div class="media-grid">
-                <img src="assets/images/projects/recipebook/1.png" alt="RecipeBook onboarding or home" loading="lazy" width="400" height="867" />
-                <img src="assets/images/projects/recipebook/2.png" alt="RecipeBook browse" loading="lazy" width="400" height="867" />
-                <img src="assets/images/projects/recipebook/4.png" alt="RecipeBook detail" loading="lazy" width="400" height="867" />
+            <div class="path__item" data-reveal>
+              <div class="path__when">2026</div>
+              <div class="path__what">
+                <h3>AnotherLife <span>&mdash; published 13 Jan 2026</span></h3>
+                <p>
+                  My own habit tracker, taken from idea to the App Store alone: SwiftUI, Firebase, offline
+                  sync, widgets, a subscription, the privacy and DSA paperwork, and ongoing maintenance for
+                  users in Poland and Kazakhstan.
+                </p>
               </div>
             </div>
-            <div class="copy">
-              <h3>RecipeBookApp</h3>
-              <p>
-                UIKit recipe browser with storyboards and XIBs, MVC, TheMealDB integration, onboarding,
-                favorites with UserDefaults, Kingfisher for images, and ProgressHUD for feedback.
-              </p>
-              <div class="badge-row">
-                <span class="badge">UIKit</span>
-                <span class="badge">MVC</span>
-                <span class="badge">REST</span>
-                <span class="badge">CocoaPods</span>
-              </div>
-              <div class="card-actions">
-                <a class="btn-github" href="https://github.com/niyazovdaulet/RecipeBook" target="_blank" rel="noopener noreferrer"
-                  ><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-                  GitHub</a
-                >
-              </div>
-            </div>
-          </article>
 
-          <!-- Weather clone -->
-          <article class="project-card" id="weather-clone" style="--card-bg: url(assets/images/projects/weather/1.png)">
-            <div class="media">
-              <div class="media-grid">
-                <img src="assets/images/projects/weather/1.png" alt="Weather app clone main screen" loading="lazy" width="400" height="867" />
-                <img src="assets/images/projects/weather/2.png" alt="Weather app hourly forecast" loading="lazy" width="400" height="867" />
-                <img src="assets/images/projects/weather/3.png" alt="Weather app daily forecast" loading="lazy" width="400" height="867" />
+            <div class="path__item" data-reveal>
+              <div class="path__when">2025 &rarr;</div>
+              <div class="path__what">
+                <h3>Friscora <span>&mdash; in TestFlight</span></h3>
+                <p>
+                  A SwiftUI personal finance app with statement import, rule-based categorisation, shift
+                  scheduling and salary projection, in four languages.
+                </p>
               </div>
             </div>
-            <div class="copy">
-              <h3>WeatherApp Clone</h3>
-              <p>
-                UIKit and Storyboard clone of the native Weather experience: OpenWeather data, hourly and
-                7-day forecasts, location services, animated weather scenes, and dynamic backgrounds for
-                light and dark mode.
-              </p>
-              <div class="badge-row">
-                <span class="badge">UIKit</span>
-                <span class="badge">Storyboard</span>
-                <span class="badge">OpenWeather</span>
-                <span class="badge">MVC</span>
-              </div>
-              <div class="card-actions">
-                <a class="btn-github" href="https://github.com/niyazovdaulet/WeatherApp-Clone" target="_blank" rel="noopener noreferrer"
-                  ><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-                  GitHub</a
-                >
-              </div>
-            </div>
-          </article>
 
-          <!-- Clima -->
-          <article class="project-card" id="clima" style="--card-bg: url(assets/images/projects/clima/1.png)">
-            <div class="media">
-              <div class="media-grid">
-                <img src="assets/images/projects/clima/1.png" alt="Clima weather" loading="lazy" width="400" height="867" />
-                <img src="assets/images/projects/clima/2.png" alt="Clima screen" loading="lazy" width="400" height="867" />
-                <img src="assets/images/projects/clima/3.png" alt="Clima screen" loading="lazy" width="400" height="867" />
+            <div class="path__item" data-reveal>
+              <div class="path__when">Before mobile</div>
+              <div class="path__what">
+                <h3>Lionbridge, Warsaw <span>&mdash; QA performance &amp; functional tester</span></h3>
+                <p>
+                  Benchmarked game performance &mdash; FPS, memory, CPU and GPU load &mdash; and traced the
+                  bottlenecks behind stability problems. Wrote structured reports in Jira against Confluence
+                  documentation, and lifted test coverage by updating cases around recurring failures in
+                  daily builds.
+                </p>
               </div>
             </div>
-            <div class="copy">
-              <h3>ClimaApp</h3>
-              <p>
-                Compact UIKit weather client: GPS for current location or typed city search, URLSession
-                and Codable for API data, delegates, and dark mode friendly layout.
-              </p>
-              <div class="badge-row">
-                <span class="badge">UIKit</span>
-                <span class="badge">Core Location</span>
-                <span class="badge">URLSession</span>
-              </div>
-              <div class="card-actions">
-                <a class="btn-github" href="https://github.com/niyazovdaulet/ClimaApp" target="_blank" rel="noopener noreferrer"
-                  ><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-                  GitHub</a
-                >
-              </div>
-            </div>
-          </article>
 
-          <!-- Tipsy -->
-          <article class="project-card" id="tipsy" style="--card-bg: url(assets/images/projects/tipsy/1.png)">
-            <div class="media">
-              <div class="media-grid">
-                <img src="assets/images/projects/tipsy/1.png" alt="Tipsy" loading="lazy" width="400" height="867" />
-                <img src="assets/images/projects/tipsy/2.png" alt="Tipsy" loading="lazy" width="400" height="867" />
-                <img src="assets/images/projects/tipsy/3.png" alt="Tipsy" loading="lazy" width="400" height="867" />
+            <div class="path__item" data-reveal>
+              <div class="path__when">Before that</div>
+              <div class="path__what">
+                <h3>Citibank, Warsaw <span>&mdash; compliance AML / KYC analyst</span></h3>
+                <p>
+                  Customer due diligence, periodic reviews and onboarding checks for corporate clients, at
+                  volume and against strict SLAs, escalating high-risk cases under AML and FATF guidelines.
+                  Work where being approximately right was not an option.
+                </p>
               </div>
             </div>
-            <div class="copy">
-              <h3>Tipsy</h3>
-              <p>
-                Small UIKit utility to split a bill between multiple people with a tip percentage—clear
-                flow using segues and straightforward OOP structure.
-              </p>
-              <div class="badge-row">
-                <span class="badge">UIKit</span>
-                <span class="badge">Segues</span>
-              </div>
-              <div class="card-actions">
-                <a class="btn-github" href="https://github.com/niyazovdaulet/Tipsy" target="_blank" rel="noopener noreferrer"
-                  ><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-                  GitHub</a
-                >
-              </div>
-            </div>
-          </article>
 
-          <!-- BMI -->
-          <article class="project-card" id="bmi" style="--card-bg: url(assets/images/projects/bmi/1.png)">
-            <div class="media">
-              <div class="media-grid">
-                <img src="assets/images/projects/bmi/1.png" alt="BMI Calculator" loading="lazy" width="400" height="867" />
-                <img src="assets/images/projects/bmi/2.png" alt="BMI Calculator" loading="lazy" width="400" height="867" />
-                <img src="assets/images/projects/bmi/3.png" alt="BMI Calculator" loading="lazy" width="400" height="867" />
+            <div class="path__item" data-reveal>
+              <div class="path__when">Education</div>
+              <div class="path__what">
+                <h3>Vistula University, Warsaw <span>&mdash; BSc Computer Engineering</span></h3>
+                <p>
+                  Object-oriented programming, databases and software engineering, with Java and Python
+                  alongside the first iOS projects.
+                </p>
+                <ul class="certs">
+                  <li>iOS &amp; Swift — The Complete iOS App Development Bootcamp</li>
+                  <li>iOS Development Using UIKit &amp; Swift</li>
+                  <li>Complete Web &amp; Mobile Designer — UI/UX, Figma</li>
+                </ul>
               </div>
             </div>
-            <div class="copy">
-              <h3>BMI Calculator</h3>
-              <p>
-                Early UIKit project for optionals, MVC, and classes: sliders for input, calculate, and a
-                modal result screen with recalculate flow.
-              </p>
-              <div class="badge-row">
-                <span class="badge">UIKit</span>
-                <span class="badge">MVC</span>
-              </div>
-              <div class="card-actions">
-                <a class="btn-github" href="https://github.com/niyazovdaulet/BMI-Calculator" target="_blank" rel="noopener noreferrer"
-                  ><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-                  GitHub</a
-                >
-              </div>
-            </div>
-          </article>
-
-          <!-- Todoey -->
-          <article class="project-card" id="todoey" style="--card-bg: url(assets/images/projects/todoey/1.png)">
-            <div class="media">
-              <div class="media-grid">
-                <img src="assets/images/projects/todoey/1.png" alt="Todoey" loading="lazy" width="400" height="867" />
-                <img src="assets/images/projects/todoey/2.png" alt="Todoey" loading="lazy" width="400" height="867" />
-                <img src="assets/images/projects/todoey/4.png" alt="Todoey" loading="lazy" width="400" height="867" />
-              </div>
-            </div>
-            <div class="copy">
-              <h3>Todoey</h3>
-              <p>
-                Personal to-do list with UIKit, segues, and CocoaPods—persistent categories and items for
-                everyday productivity practice.
-              </p>
-              <div class="badge-row">
-                <span class="badge">UIKit</span>
-                <span class="badge">CocoaPods</span>
-                <span class="badge">Persistence</span>
-              </div>
-              <div class="card-actions">
-                <a class="btn-github" href="https://github.com/niyazovdaulet/Todoey" target="_blank" rel="noopener noreferrer"
-                  ><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-                  GitHub</a
-                >
-              </div>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section class="section" id="about" aria-labelledby="about-heading">
-        <div class="section-head">
-          <h2 id="about-heading">About / Contact</h2>
-        </div>
-        <div class="panel">
-          <p>
-            I’m <strong>Daulet Niyazov</strong>, an iOS developer focused on native Swift and SwiftUI
-            products. For collaboration, interviews, or app support, reach out by email or LinkedIn.
-          </p>
-          <ul class="link-list">
-            <li><a href="mailto:17niyazov@gmail.com">17niyazov@gmail.com</a></li>
-            <li>
-              <a href="https://www.linkedin.com/in/dauletniyazov/" target="_blank" rel="noopener noreferrer"
-                >LinkedIn</a
-              >
-            </li>
-            <li>
-              <a href="https://github.com/niyazovdaulet" target="_blank" rel="noopener noreferrer">GitHub</a>
-            </li>
-            <li><a href="assets/cv.pdf" download>Download CV (PDF)</a></li>
-          </ul>
-        </div>
-      </section>
-
-      <section class="section" id="privacy" aria-labelledby="privacy-heading">
-        <div class="section-head">
-          <h2 id="privacy-heading">Privacy</h2>
-        </div>
-        <div class="panel">
-          <p>Policies and support pages for shipped apps:</p>
-          <ul>
-            <li>
-              <strong>AnotherLife</strong> —
-              <a href="https://niyazovdaulet.github.io/anotherlife-privacy/" target="_blank" rel="noopener noreferrer">Privacy</a>,
-              <a href="https://niyazovdaulet.github.io/anotherlife-support/" target="_blank" rel="noopener noreferrer">Support</a>,
-              <a href="https://niyazovdaulet.github.io/anotherlife-landing/" target="_blank" rel="noopener noreferrer">Landing</a>
-            </li>
-            <li>
-              <strong>Friscora</strong> —
-              <a href="https://niyazovdaulet.github.io/Friscora-Privacy/" target="_blank" rel="noopener noreferrer">Privacy</a>,
-              <a href="https://niyazovdaulet.github.io/Friscora-Support/" target="_blank" rel="noopener noreferrer">Support</a>,
-              <a href="https://niyazovdaulet.github.io/Friscora-Landing/" target="_blank" rel="noopener noreferrer">Landing</a>
-            </li>
-          </ul>
-          <p>
-            Other repositories may include privacy notes in their README (for example RecipeBookApp). This
-            portfolio site is static HTML on GitHub Pages and does not collect analytics by default.
-          </p>
+          </div>
         </div>
       </section>
     </main>
 
-    <dialog class="spotlight-lightbox" data-spotlight-lightbox aria-label="Screenshot fullscreen">
-      <div class="spotlight-lightbox__backdrop" data-spotlight-lightbox-close tabindex="-1"></div>
-      <div class="spotlight-lightbox__panel" role="document">
-        <button type="button" class="spotlight-lightbox__close" data-spotlight-lightbox-close aria-label="Close">×</button>
-        <img class="spotlight-lightbox__img" alt="" width="400" height="867" decoding="async" />
-      </div>
-    </dialog>
+    <!-- ============ CONTACT ============ -->
+    <section class="contact" id="contact" aria-labelledby="contact-h">
+      <div class="shell">
+        <p class="eyebrow eyebrow--accent" data-reveal>07 &mdash; Contact</p>
+        <h2 id="contact-h" data-reveal style="--d: 60ms">Hire the person who <em>finishes</em> things.</h2>
+        <p class="contact__lead" data-reveal style="--d: 120ms">
+          I am looking for an iOS or cross-platform role where I can own real surface area, in Warsaw or
+          elsewhere &mdash; I am open to relocation. If you want to see code rather than screenshots, ask
+          and I will walk you through any of it.
+        </p>
 
-    <footer class="site-footer">
-      <div class="row">
-        <a href="#about">About / Contact</a>
-        <a href="#privacy">Privacy</a>
+        <div class="contact__cols">
+          <div data-reveal>
+            <img
+              class="contact__portrait"
+              src="assets/img/portrait.jpg"
+              alt="Daulet Niyazov"
+              width="96"
+              height="96"
+              loading="lazy"
+            />
+            <a class="contact__mail" href="mailto:17niyazov@gmail.com">17niyazov@gmail.com</a>
+          </div>
+
+          <ul class="contact__links" data-reveal style="--d: 80ms">
+            <li><a href="https://www.linkedin.com/in/dauletniyazov/" target="_blank" rel="noopener"><span>LinkedIn</span><span>&rarr;</span></a></li>
+            <li><a href="https://github.com/niyazovdaulet" target="_blank" rel="noopener"><span>GitHub</span><span>&rarr;</span></a></li>
+            <li><a href="assets/cv.pdf" download><span>Curriculum vitae (PDF)</span><span>&darr;</span></a></li>
+            <li><a href="https://apps.apple.com/us/app/anotherlife-habit-tracker/id6752122842" target="_blank" rel="noopener"><span>AnotherLife on the App Store</span><span>&rarr;</span></a></li>
+            <li><a href="https://apps.apple.com/kz/app/just-to-study-ai/id6826559322" target="_blank" rel="noopener"><span>Just To Study AI on the App Store</span><span>&rarr;</span></a></li>
+          </ul>
+        </div>
       </div>
-      <p class="footer-copy">© 2026 Daulet Niyazov · iOS Developer</p>
+    </section>
+
+    <footer class="foot">
+      <div class="shell">
+        <div class="foot__bar">
+          <span>&copy; 2026 Daulet Niyazov &mdash; Warsaw, Poland</span>
+          <nav aria-label="Footer">
+            <a href="#top">Top</a>
+            <a href="#jts">Work</a>
+            <a href="#craft">Craft</a>
+            <a href="#contact">Contact</a>
+          </nav>
+        </div>
+
+        <div class="policies">
+          <p>
+            <b>AnotherLife</b> &mdash;
+            <a href="https://niyazovdaulet.github.io/anotherlife-privacy/" target="_blank" rel="noopener">Privacy</a>,
+            <a href="https://niyazovdaulet.github.io/anotherlife-support/" target="_blank" rel="noopener">Support</a>,
+            <a href="https://niyazovdaulet.github.io/anotherlife-landing/" target="_blank" rel="noopener">Landing</a>
+          </p>
+          <p>
+            <b>Friscora</b> &mdash;
+            <a href="https://niyazovdaulet.github.io/Friscora-Privacy/" target="_blank" rel="noopener">Privacy</a>,
+            <a href="https://niyazovdaulet.github.io/Friscora-Support/" target="_blank" rel="noopener">Support</a>,
+            <a href="https://niyazovdaulet.github.io/Friscora-Landing/" target="_blank" rel="noopener">Landing</a>
+          </p>
+          <p>
+            This site is static HTML on GitHub Pages. No analytics, no cookies, no trackers. Screenshots are
+            from apps I built; Just To Study AI is published by Just To Study.
+          </p>
+        </div>
+      </div>
     </footer>
 
-    <script src="assets/js/main.js?v=a8009d6" defer></script>
+    <dialog class="lb" data-lb aria-label="Screenshot">
+      <button class="lb__close" type="button" data-lb-close aria-label="Close">&times;</button>
+      <div class="lb__panel"><img class="lb__img" data-lb-img alt="" /></div>
+    </dialog>
+
+    <script src="assets/js/site.js?v=9" defer></script>
   </body>
 </html>
