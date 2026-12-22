@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "italic-serif-display",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-22T18:55:58.671Z",
+        "reason": "Claude: user chose an editorial direction; the primary hero headline is roman serif and the italic only ever marks one emphasised word inside an otherwise roman head, which is the editorial register this rule exempts"
+      },
+      {
+        "rule": "buried-raster",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-22T18:55:58.704Z",
+        "reason": "Claude: opacity-0 frames are the reel cross-fade mechanism; site.js toggles .is-on to switch the device screen as beats scroll"
+      }
+    ]
+  }
+}

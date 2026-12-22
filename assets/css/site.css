@@ -40,7 +40,7 @@
   --t-h2: clamp(2.3rem, 6vw, 5rem);
   --t-h3: clamp(1.3rem, 2.5vw, 2.1rem);
   --t-lead: clamp(1.05rem, 1.35vw, 1.35rem);
-  --t-meta: clamp(0.66rem, 0.78vw, 0.74rem);
+  --t-meta: clamp(0.6875rem, 0.8vw, 0.76rem); /* never below 11px */
 
   --ease: cubic-bezier(0.22, 0.68, 0.18, 1);
   --radius: 14px;
@@ -212,10 +212,10 @@ a { color: inherit; }
 .mast__mark b {
   display: grid;
   place-items: center;
-  width: 26px; height: 26px;
+  width: 27px; height: 27px;
   border: 1px solid currentColor;
   border-radius: 7px;
-  font-size: 0.66rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.02em;
   font-weight: 500;
 }
@@ -287,14 +287,8 @@ a { color: inherit; }
   width: 7px; height: 7px;
   border-radius: 50%;
   background: #35c26a;
-  box-shadow: 0 0 0 0 rgba(53, 194, 106, 0.55);
-  animation: pulse 2.6s infinite;
+  box-shadow: 0 0 0 3px rgba(53, 194, 106, 0.18);
   flex: none;
-}
-@keyframes pulse {
-  0%   { box-shadow: 0 0 0 0 rgba(53, 194, 106, 0.5); }
-  70%  { box-shadow: 0 0 0 7px rgba(53, 194, 106, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(53, 194, 106, 0); }
 }
 
 /* ---------- 5. Buttons ---------- */
@@ -459,7 +453,7 @@ a { color: inherit; }
   border: 1px solid var(--line);
   box-shadow: 0 12px 30px -14px rgba(21, 20, 15, 0.4);
   font-family: var(--f-mono);
-  font-size: 0.66rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   white-space: nowrap;
@@ -665,7 +659,7 @@ a { color: inherit; }
 .chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 0; padding: 0; list-style: none; }
 .chips li {
   font-family: var(--f-mono);
-  font-size: 0.68rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.06em;
   padding: 6px 11px;
   border: 1px solid var(--ground-line);
@@ -821,16 +815,17 @@ a { color: inherit; }
   background: var(--ground);
   padding: clamp(22px, 2.6vw, 30px);
 }
+.note h3,
 .note h4 {
   margin: 0 0 10px;
-  font-size: 0.98rem;
+  font-size: 1.2rem;
   font-weight: 600;
   letter-spacing: -0.01em;
 }
 .note p { margin: 0; font-size: 0.92rem; line-height: 1.66; color: var(--on-ground-2); }
 .note__tag {
   font-family: var(--f-mono);
-  font-size: 0.64rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--accent);
@@ -874,12 +869,12 @@ a { color: inherit; }
 .gallery__item:hover { transform: translateY(-6px); }
 
 .gallery__hint {
-  margin: 4px 0 0;
+  margin: 10px 0 0;
   font-family: var(--f-mono);
-  font-size: var(--t-meta);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--on-ground-3);
+  font-size: 0.78rem;
+  letter-spacing: 0.01em;
+  color: var(--on-ground-2);
+  max-width: 62ch;
 }
 
 /* ---------- 13. Index ---------- */
@@ -983,7 +978,7 @@ a { color: inherit; }
 }
 .idx__copy ul li {
   font-family: var(--f-mono);
-  font-size: 0.68rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.05em;
   padding: 5px 10px;
   border: 1px solid var(--line);
@@ -1087,7 +1082,7 @@ a { color: inherit; }
 .certs { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; }
 .certs li {
   font-family: var(--f-mono);
-  font-size: 0.68rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.04em;
   padding: 6px 11px;
   border: 1px solid var(--line);
@@ -1096,6 +1091,13 @@ a { color: inherit; }
 }
 
 /* ---------- 16. Contact ---------- */
+
+.contact,
+.foot {
+  /* The paper vermilion only reaches 4.0:1 on near-black; lift it here. */
+  --accent: #ff7a52;
+  --accent-ink: #ff7a52;
+}
 
 .contact {
   position: relative;
@@ -1140,20 +1142,28 @@ a { color: inherit; }
 @media (min-width: 900px) { .contact__cols { grid-template-columns: 1.2fr 1fr; align-items: start; } }
 
 .contact__mail {
+  position: relative;
   display: inline-block;
   font-family: var(--f-display);
   font-size: clamp(1.6rem, 4.4vw, 3.1rem);
   letter-spacing: -0.02em;
   text-decoration: none;
   line-height: 1.1;
-  background-image: linear-gradient(var(--accent), var(--accent));
-  background-size: 0% 1px;
-  background-position: 0 100%;
-  background-repeat: no-repeat;
-  transition: background-size 0.5s var(--ease), color 0.4s var(--ease);
+  transition: color 0.4s var(--ease);
   word-break: break-word;
 }
-.contact__mail:hover { background-size: 100% 1px; color: var(--accent); }
+.contact__mail::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0.04em;
+  height: 1px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s var(--ease);
+}
+.contact__mail:hover { color: var(--accent); }
+.contact__mail:hover::after { transform: scaleX(1); }
 
 .contact__links { list-style: none; margin: 0; padding: 0; }
 .contact__links li { border-top: 1px solid rgba(244, 243, 239, 0.14); }
@@ -1198,7 +1208,7 @@ a { color: inherit; }
   justify-content: space-between;
   gap: 14px;
   font-family: var(--f-mono);
-  font-size: 0.68rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
