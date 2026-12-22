@@ -6,7 +6,7 @@
     <title>Daulet Niyazov — iOS &amp; Flutter Developer</title>
     <meta
       name="description"
-      content="Daulet Niyazov — mobile developer in Warsaw. I build and ship iOS and Flutter apps end to end: Just To Study AI, AnotherLife and Friscora. Swift, SwiftUI, UIKit, Flutter, Firebase."
+      content="Daulet Niyazov — mobile developer in Warsaw. I build and ship iOS and Flutter apps end to end: Just To Study AI, its staff admin app, AnotherLife and Friscora. Swift, SwiftUI, UIKit, Flutter, Firebase."
     />
     <meta name="author" content="Daulet Niyazov" />
     <meta name="theme-color" content="#f4f3ef" />
@@ -31,7 +31,7 @@
       href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400..700&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="assets/css/site.css?v=11" />
+    <link rel="stylesheet" href="assets/css/site.css?v=13" />
 
     <script type="application/ld+json">
       {
@@ -61,6 +61,7 @@
 
         <nav class="mast__nav" aria-label="Sections">
           <a href="#jts" data-navlink>Just To Study</a>
+          <a href="#jtsadmin" data-navlink>JTS Admin</a>
           <a href="#anotherlife" data-navlink>AnotherLife</a>
           <a href="#friscora" data-navlink>Friscora</a>
           <a href="#index" data-navlink>Index</a>
@@ -135,7 +136,7 @@
           <dl>
             <div class="ledger__row">
               <dt>Live on the stores</dt>
-              <dd>Just To Study AI <i>&mdash;</i> App Store &amp; Google Play <i>&middot;</i> AnotherLife <i>&mdash;</i> App Store</dd>
+              <dd>Just To Study AI <i>&mdash;</i> App Store &amp; Google Play <i>&middot;</i> AnotherLife <i>&mdash;</i> App Store <i>&middot;</i> Friscora <i>&mdash;</i> App Store</dd>
             </div>
             <div class="ledger__row">
               <dt>Platforms</dt>
@@ -176,7 +177,7 @@
               <span class="th-head__no">01</span>
               <span class="th-head__id">
                 <h2 id="jts-h">Just To Study AI</h2>
-                <p>Flutter &middot; iOS + Android &middot; sole mobile developer</p>
+                <p>Flutter &middot; iOS + Android &middot; the student app &middot; sole mobile developer</p>
               </span>
               <span class="th-head__links">
                 <a class="btn btn--on-dark-solid" href="https://apps.apple.com/kz/app/just-to-study-ai/id6826559322" target="_blank" rel="noopener">App&nbsp;Store</a>
@@ -197,8 +198,8 @@
                 </p>
                 <p>
                   I own the mobile side end to end: architecture, screens, localisation, in-app purchases,
-                  the release scripts and the store listings. All of it runs against an existing backend,
-                  alongside a second Flutter app for the school&rsquo;s own staff.
+                  the release scripts and the store listings. It runs against an existing backend, and I
+                  build <a href="#jtsadmin">the staff app</a> that sits on the same API.
                 </p>
                 <ul class="chips">
                   <li>Flutter</li><li>Dart</li><li>Live audio</li><li>IAP &times; 2 stores</li>
@@ -213,12 +214,12 @@
             <div class="reel__stage">
               <div class="device">
                 <div class="device__screen" data-stage>
-                  <img data-i="1" class="is-on" src="assets/img/shots/jts/01.jpg" alt="Live voice call with the AI tutor Dexter, showing a timer, transcript bubbles and a waveform" width="820" height="1782" />
-                  <img data-i="2" src="assets/img/shots/jts/02.jpg" alt="Home screen with the CEFR route from B1 to C1 and today&rsquo;s three tasks" width="820" height="1782" loading="lazy" />
-                  <img data-i="3" src="assets/img/shots/jts/03.jpg" alt="Tutor picker with three AI characters" width="820" height="1782" loading="lazy" />
-                  <img data-i="4" src="assets/img/shots/jts/04.jpg" alt="Speaking practice screen" width="820" height="1782" loading="lazy" />
-                  <img data-i="5" src="assets/img/shots/jts/05.jpg" alt="IELTS preparation hub" width="820" height="1782" loading="lazy" />
-                  <img data-i="6" src="assets/img/shots/jts/06.jpg" alt="Luna, the in-app assistant" width="820" height="1782" loading="lazy" />
+                  <img data-i="1" class="is-on" src="assets/img/shots/jts/01.jpg" alt="Live voice call with the AI tutor Dexter, showing a timer, transcript bubbles and a waveform" width="440" height="956" />
+                  <img data-i="2" src="assets/img/shots/jts/02.jpg" alt="Home screen with the CEFR route from B1 to C1 and today&rsquo;s three tasks" width="440" height="956" fetchpriority="low" />
+                  <img data-i="3" src="assets/img/shots/jts/03.jpg" alt="Tutor picker with three AI characters" width="440" height="956" fetchpriority="low" />
+                  <img data-i="4" src="assets/img/shots/jts/04.jpg" alt="Speaking practice screen" width="440" height="956" fetchpriority="low" />
+                  <img data-i="5" src="assets/img/shots/jts/05.jpg" alt="IELTS preparation hub" width="440" height="956" fetchpriority="low" />
+                  <img data-i="6" src="assets/img/shots/jts/06.jpg" alt="Luna, the in-app assistant" width="440" height="956" fetchpriority="low" />
                   <div class="device__glare" aria-hidden="true"></div>
                   <div class="device__island" aria-hidden="true"></div>
                 </div>
@@ -311,21 +312,12 @@
                 is not a supported path.
               </p>
             </div>
-            <div class="note">
-              <span class="note__tag">Second surface</span>
-              <h4>A native client for the school&rsquo;s staff</h4>
-              <p>
-                A separate Flutter app over the same admin API, including a CRM module of roughly ten
-                thousand lines covering a deals kanban, an omnichannel inbox, pipelines and lead
-                control, with a signed-in WebView fallback for routes not yet ported.
-              </p>
-            </div>
           </div>
 
           <dl class="spec" data-reveal>
             <div class="spec__row">
               <dt>What I own</dt>
-              <dd>Both Flutter apps &mdash; architecture, screens, state, localisation, store assets and releases</dd>
+              <dd>Architecture, screens, state, localisation, store assets and releases</dd>
             </div>
             <div class="spec__row">
               <dt>Platforms</dt>
@@ -333,7 +325,7 @@
             </div>
             <div class="spec__row">
               <dt>Scale</dt>
-              <dd>~590 Dart files in the student app, plus a staff app with a 17-file CRM module</dd>
+              <dd>~590 Dart files, three languages, iPhone and iPad layouts</dd>
             </div>
             <div class="spec__row">
               <dt>Commerce</dt>
@@ -351,7 +343,117 @@
         </div>
       </section>
 
-      <!-- ============ THEATER 02 — ANOTHERLIFE ============ -->
+      <!-- ============ THEATER 02 — JTS ADMIN ============ -->
+      <section
+        class="theater"
+        id="jtsadmin"
+        data-theater
+        style="--accent: #8ab4ff; --ground: #0c1118; --ground-2: #141d2b"
+        aria-labelledby="ja-h"
+      >
+        <div class="shell">
+          <div class="th-head">
+            <div class="th-head__top" data-reveal>
+              <img class="th-head__icon" src="assets/img/icons/jtsadmin.png" alt="" width="56" height="56" />
+              <span class="th-head__no">02</span>
+              <span class="th-head__id">
+                <h2 id="ja-h">JTS Admin</h2>
+                <p>Flutter &middot; internal tool &middot; sole mobile developer</p>
+              </span>
+              <span class="th-head__links">
+                <a class="btn btn--on-dark" href="#jts">Student app</a>
+              </span>
+            </div>
+
+            <div class="th-head__cols">
+              <div data-reveal>
+                <p class="th-head__claim">The app the <em>school</em> runs on.</p>
+              </div>
+              <div data-reveal style="--d: 100ms">
+                <p>
+                  The second app on the same project, and a different product: a native client the
+                  school&rsquo;s own staff use to run the business. Sales work deals, teachers run
+                  lessons and homework, content managers maintain the library, and coordinators handle
+                  the paperwork, all over the same admin API the web back office uses.
+                </p>
+                <p>
+                  It is a client, not a second system. No database of its own, no auth of its own, no
+                  business rules of its own. A number that looks wrong is wrong on the server, and that
+                  constraint is what keeps two front ends from drifting apart.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="notes notes--2" data-reveal>
+            <div class="note">
+              <span class="note__tag">The CRM</span>
+              <h3>Ten thousand lines of sales floor</h3>
+              <p>
+                The module I own outright: a deals kanban with stage moves, imBox &mdash; one inbox over
+                WhatsApp, Instagram, Telegram and the website &mdash; plus tasks, contacts, companies,
+                pipelines, role distribution, lead control and telephony settings.
+              </p>
+            </div>
+            <div class="note">
+              <span class="note__tag">Roles</span>
+              <h3>One app, several jobs</h3>
+              <p>
+                Admin, sales head, teacher, content manager and coordinator each get their own home and
+                their own sections, gated by the permissions the server already enforces. The hard part
+                is not the screens; it is keeping one codebase legible across five audiences.
+              </p>
+            </div>
+            <div class="note">
+              <span class="note__tag">Migration strategy</span>
+              <h3>Nothing is ever unreachable</h3>
+              <p>
+                Routes not yet rewritten natively open the real web admin in a WebView, signed in with
+                the app&rsquo;s own session. So &ldquo;not in the app yet&rdquo; never means &ldquo;you
+                cannot do it here&rdquo;, and screens get ported on merit rather than all at once.
+              </p>
+            </div>
+            <div class="note">
+              <span class="note__tag">Handover</span>
+              <h3>Written down for the next person</h3>
+              <p>
+                The CRM ships with a maintainer&rsquo;s document: what to touch, what to leave alone,
+                which files look like the CRM but are not, and why the backend constants are a release
+                decision rather than a development one.
+              </p>
+            </div>
+          </div>
+
+          <dl class="spec" data-reveal>
+            <div class="spec__row">
+              <dt>What I own</dt>
+              <dd>The Flutter client end to end, and the CRM module outright</dd>
+            </div>
+            <div class="spec__row">
+              <dt>Scale</dt>
+              <dd>209 Dart files, roughly 113,000 lines; the CRM is 17 files and about 10,400 of them</dd>
+            </div>
+            <div class="spec__row">
+              <dt>Audience</dt>
+              <dd>Internal only &mdash; administrators, sales, teachers, content managers, coordinators</dd>
+            </div>
+            <div class="spec__row">
+              <dt>Architecture</dt>
+              <dd>A client over the existing admin API; shared session with token refresh; WebView fallback for unported routes</dd>
+            </div>
+            <div class="spec__row">
+              <dt>Quality</dt>
+              <dd>Widget and rules tests over certificates, roles, archives and bonuses, plus a live integration tour</dd>
+            </div>
+            <div class="spec__row">
+              <dt>Not on a store</dt>
+              <dd>Distributed inside the company; there is no public listing to link to</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <!-- ============ THEATER 03 — ANOTHERLIFE ============ -->
       <section
         class="theater"
         id="anotherlife"
@@ -362,8 +464,8 @@
         <div class="shell">
           <div class="th-head">
             <div class="th-head__top" data-reveal>
-              <img class="th-head__icon" src="assets/img/icons/anotherlife.png" alt="" width="56" height="56" loading="lazy" />
-              <span class="th-head__no">02</span>
+              <img class="th-head__icon" src="assets/img/icons/anotherlife.png" alt="" width="56" height="56" />
+              <span class="th-head__no">03</span>
               <span class="th-head__id">
                 <h2 id="al-h">AnotherLife</h2>
                 <p>Swift &middot; SwiftUI &middot; solo &mdash; idea to App Store</p>
@@ -399,22 +501,22 @@
           <div class="gallery-block" data-reveal>
             <div class="gallery">
               <button class="gallery__item" type="button" data-lightbox="assets/img/shots/anotherlife/01.jpg">
-                <img src="assets/img/shots/anotherlife/01.jpg" alt="AnotherLife App Store screenshot &mdash; Track habits that matter — progress, streaks and daily completion" width="900" height="1947" loading="lazy" />
+                <img src="assets/img/shots/anotherlife/01.jpg" alt="AnotherLife App Store screenshot &mdash; Track habits that matter — progress, streaks and daily completion" width="760" height="1645" loading="lazy" />
               </button>
               <button class="gallery__item" type="button" data-lightbox="assets/img/shots/anotherlife/02.jpg">
-                <img src="assets/img/shots/anotherlife/02.jpg" alt="AnotherLife App Store screenshot &mdash; Celebrate every win — the habit-completion moment" width="900" height="1947" loading="lazy" />
+                <img src="assets/img/shots/anotherlife/02.jpg" alt="AnotherLife App Store screenshot &mdash; Celebrate every win — the habit-completion moment" width="760" height="1645" loading="lazy" />
               </button>
               <button class="gallery__item" type="button" data-lightbox="assets/img/shots/anotherlife/03.jpg">
-                <img src="assets/img/shots/anotherlife/03.jpg" alt="AnotherLife App Store screenshot &mdash; Every habit has a story — full day-by-day history" width="900" height="1947" loading="lazy" />
+                <img src="assets/img/shots/anotherlife/03.jpg" alt="AnotherLife App Store screenshot &mdash; Every habit has a story — full day-by-day history" width="760" height="1645" loading="lazy" />
               </button>
               <button class="gallery__item" type="button" data-lightbox="assets/img/shots/anotherlife/04.jpg">
-                <img src="assets/img/shots/anotherlife/04.jpg" alt="AnotherLife App Store screenshot &mdash; Context for every habit — notes attached to each one" width="900" height="1947" loading="lazy" />
+                <img src="assets/img/shots/anotherlife/04.jpg" alt="AnotherLife App Store screenshot &mdash; Context for every habit — notes attached to each one" width="760" height="1645" loading="lazy" />
               </button>
               <button class="gallery__item" type="button" data-lightbox="assets/img/shots/anotherlife/05.jpg">
-                <img src="assets/img/shots/anotherlife/05.jpg" alt="AnotherLife App Store screenshot &mdash; Challenges — structured, time-boxed commitments" width="900" height="1947" loading="lazy" />
+                <img src="assets/img/shots/anotherlife/05.jpg" alt="AnotherLife App Store screenshot &mdash; Challenges — structured, time-boxed commitments" width="760" height="1645" loading="lazy" />
               </button>
               <button class="gallery__item" type="button" data-lightbox="assets/img/shots/anotherlife/06.jpg">
-                <img src="assets/img/shots/anotherlife/06.jpg" alt="AnotherLife App Store screenshot &mdash; Analytics — completion rate and trends over 30 days" width="900" height="1947" loading="lazy" />
+                <img src="assets/img/shots/anotherlife/06.jpg" alt="AnotherLife App Store screenshot &mdash; Analytics — completion rate and trends over 30 days" width="760" height="1645" loading="lazy" />
               </button>
             </div>
             <p class="gallery__hint">
@@ -462,7 +564,7 @@
         </div>
       </section>
 
-      <!-- ============ THEATER 03 — FRISCORA ============ -->
+      <!-- ============ THEATER 04 — FRISCORA ============ -->
       <section
         class="theater"
         id="friscora"
@@ -473,13 +575,14 @@
         <div class="shell">
           <div class="th-head">
             <div class="th-head__top" data-reveal>
-              <img class="th-head__icon" src="assets/img/icons/friscora.png" alt="" width="56" height="56" loading="lazy" />
-              <span class="th-head__no">03</span>
+              <img class="th-head__icon" src="assets/img/icons/friscora.png" alt="" width="56" height="56" />
+              <span class="th-head__no">04</span>
               <span class="th-head__id">
                 <h2 id="fr-h">Friscora</h2>
-                <p>Swift &middot; SwiftUI &middot; in TestFlight</p>
+                <p>Swift &middot; SwiftUI &middot; on the App Store</p>
               </span>
               <span class="th-head__links">
+                <a class="btn btn--on-dark" href="https://apps.apple.com/pl/app/friscora/id6757132366" target="_blank" rel="noopener">App Store</a>
                 <a class="btn btn--on-dark" href="https://niyazovdaulet.github.io/Friscora-Landing/" target="_blank" rel="noopener">Landing</a>
                 <a class="btn btn--on-dark" href="https://github.com/niyazovdaulet" target="_blank" rel="noopener">GitHub</a>
               </span>
@@ -512,10 +615,10 @@
             <div class="reel__stage">
               <div class="device">
                 <div class="device__screen" data-stage>
-                  <img data-i="1" class="is-on" src="assets/img/shots/friscora/01.jpg" alt="Friscora dashboard with current balance, income, expenses, savings and spending by category" width="820" height="1782" loading="lazy" />
-                  <img data-i="2" src="assets/img/shots/friscora/02.jpg" alt="Friscora analytics screen" width="820" height="1782" loading="lazy" />
-                  <img data-i="3" src="assets/img/shots/friscora/03.jpg" alt="Friscora add-transaction screen" width="820" height="1782" loading="lazy" />
-                  <img data-i="4" src="assets/img/shots/friscora/04.jpg" alt="Friscora work schedule calendar" width="820" height="1782" loading="lazy" />
+                  <img data-i="1" class="is-on" src="assets/img/shots/friscora/01.jpg" alt="Friscora dashboard with current balance, income, expenses, savings and spending by category" width="440" height="957" fetchpriority="low" />
+                  <img data-i="2" src="assets/img/shots/friscora/02.jpg" alt="Friscora analytics screen" width="440" height="957" fetchpriority="low" />
+                  <img data-i="3" src="assets/img/shots/friscora/03.jpg" alt="Friscora add-transaction screen" width="440" height="957" fetchpriority="low" />
+                  <img data-i="4" src="assets/img/shots/friscora/04.jpg" alt="Friscora work schedule calendar" width="440" height="957" fetchpriority="low" />
                   <div class="device__glare" aria-hidden="true"></div>
                   <div class="device__island" aria-hidden="true"></div>
                 </div>
@@ -566,7 +669,8 @@
           </div>
 
           <dl class="spec" data-reveal>
-            <div class="spec__row"><dt>Started</dt><dd>January 2025 &mdash; in TestFlight, App Store release pending</dd></div>
+            <div class="spec__row"><dt>Started</dt><dd>January 2025</dd></div>
+            <div class="spec__row"><dt>Released</dt><dd>12 May 2026 on the App Store, free, in Poland, Kazakhstan and worldwide</dd></div>
             <div class="spec__row"><dt>Stack</dt><dd>Swift 5, SwiftUI, MVVM, Combine, Core Data, UserDefaults and iCloud key-value</dd></div>
             <div class="spec__row"><dt>Backend</dt><dd>Firebase &mdash; anonymous auth and Firestore, scoped to schedule sharing only</dd></div>
             <div class="spec__row"><dt>Localisation</dt><dd>English, Қазақша, Polski, Русский &mdash; string catalogues</dd></div>
@@ -575,6 +679,7 @@
             <div class="spec__row">
               <dt>Pages</dt>
               <dd>
+                <a href="https://apps.apple.com/pl/app/friscora/id6757132366" target="_blank" rel="noopener">App Store</a> &middot;
                 <a href="https://niyazovdaulet.github.io/Friscora-Landing/" target="_blank" rel="noopener">Landing</a> &middot;
                 <a href="https://niyazovdaulet.github.io/Friscora-Privacy/" target="_blank" rel="noopener">Privacy</a> &middot;
                 <a href="https://niyazovdaulet.github.io/Friscora-Support/" target="_blank" rel="noopener">Support</a>
@@ -588,7 +693,7 @@
       <section id="index" aria-labelledby="index-h">
         <div class="shell">
           <div class="s-head">
-            <span class="s-head__no">04 &mdash; Index</span>
+            <span class="s-head__no">05 &mdash; Index</span>
             <h2 id="index-h">The rest of the shelf</h2>
             <p>
               Smaller builds, study projects and clones. Labelled for what they are, because a hiring manager
@@ -618,9 +723,9 @@
                   <ul><li>SwiftUI</li><li>MVVM</li><li>URLSession + Combine</li><li>Network framework</li><li>iOS 18.5</li></ul>
                 </div>
                 <div class="idx__shots">
-                  <button type="button" data-lightbox="assets/img/shots/filmly/01.jpg"><img src="assets/img/shots/filmly/01.jpg" alt="Filmly home screen" loading="lazy" width="820" height="1777" /></button>
-                  <button type="button" data-lightbox="assets/img/shots/filmly/02.jpg"><img src="assets/img/shots/filmly/02.jpg" alt="Filmly movie detail" loading="lazy" width="820" height="1777" /></button>
-                  <button type="button" data-lightbox="assets/img/shots/filmly/03.jpg"><img src="assets/img/shots/filmly/03.jpg" alt="Filmly filters" loading="lazy" width="820" height="1777" /></button>
+                  <button type="button" data-lightbox="assets/img/shots/filmly/01.jpg"><img src="assets/img/shots/filmly/01.jpg" alt="Filmly home screen" loading="lazy" width="390" height="818" /></button>
+                  <button type="button" data-lightbox="assets/img/shots/filmly/02.jpg"><img src="assets/img/shots/filmly/02.jpg" alt="Filmly movie detail" loading="lazy" width="390" height="818" /></button>
+                  <button type="button" data-lightbox="assets/img/shots/filmly/03.jpg"><img src="assets/img/shots/filmly/03.jpg" alt="Filmly filters" loading="lazy" width="390" height="822" /></button>
                 </div>
               </div>
             </details></li>
@@ -646,9 +751,9 @@
                   <ul><li>UIKit</li><li>MVC</li><li>Storyboards + XIBs</li><li>Kingfisher</li><li>CocoaPods</li></ul>
                 </div>
                 <div class="idx__shots">
-                  <button type="button" data-lightbox="assets/img/shots/recipebook/01.jpg"><img src="assets/img/shots/recipebook/01.jpg" alt="RecipeBook home" loading="lazy" width="820" height="1777" /></button>
-                  <button type="button" data-lightbox="assets/img/shots/recipebook/02.jpg"><img src="assets/img/shots/recipebook/02.jpg" alt="RecipeBook category" loading="lazy" width="820" height="1777" /></button>
-                  <button type="button" data-lightbox="assets/img/shots/recipebook/03.jpg"><img src="assets/img/shots/recipebook/03.jpg" alt="RecipeBook detail" loading="lazy" width="820" height="1777" /></button>
+                  <button type="button" data-lightbox="assets/img/shots/recipebook/01.jpg"><img src="assets/img/shots/recipebook/01.jpg" alt="RecipeBook home" loading="lazy" width="390" height="762" /></button>
+                  <button type="button" data-lightbox="assets/img/shots/recipebook/02.jpg"><img src="assets/img/shots/recipebook/02.jpg" alt="RecipeBook category" loading="lazy" width="390" height="762" /></button>
+                  <button type="button" data-lightbox="assets/img/shots/recipebook/03.jpg"><img src="assets/img/shots/recipebook/03.jpg" alt="RecipeBook detail" loading="lazy" width="390" height="762" /></button>
                 </div>
               </div>
             </details></li>
@@ -674,9 +779,9 @@
                   <ul><li>SwiftUI</li><li>Layered scroll</li><li>Materials &amp; blur</li></ul>
                 </div>
                 <div class="idx__shots">
-                  <button type="button" data-lightbox="assets/img/shots/weather/01.jpg"><img src="assets/img/shots/weather/01.jpg" alt="Weather clone main screen" loading="lazy" width="820" height="1777" /></button>
-                  <button type="button" data-lightbox="assets/img/shots/weather/02.jpg"><img src="assets/img/shots/weather/02.jpg" alt="Weather clone detail" loading="lazy" width="820" height="1777" /></button>
-                  <button type="button" data-lightbox="assets/img/shots/weather/03.jpg"><img src="assets/img/shots/weather/03.jpg" alt="Weather clone list" loading="lazy" width="820" height="1777" /></button>
+                  <button type="button" data-lightbox="assets/img/shots/weather/01.jpg"><img src="assets/img/shots/weather/01.jpg" alt="Weather clone main screen" loading="lazy" width="390" height="848" /></button>
+                  <button type="button" data-lightbox="assets/img/shots/weather/02.jpg"><img src="assets/img/shots/weather/02.jpg" alt="Weather clone detail" loading="lazy" width="390" height="848" /></button>
+                  <button type="button" data-lightbox="assets/img/shots/weather/03.jpg"><img src="assets/img/shots/weather/03.jpg" alt="Weather clone list" loading="lazy" width="390" height="848" /></button>
                 </div>
               </div>
             </details></li>
@@ -698,9 +803,9 @@
                   <ul><li>UIKit</li><li>CoreLocation</li><li>URLSession</li><li>Codable</li></ul>
                 </div>
                 <div class="idx__shots">
-                  <button type="button" data-lightbox="assets/img/shots/clima/01.jpg"><img src="assets/img/shots/clima/01.jpg" alt="Clima" loading="lazy" width="820" height="1777" /></button>
-                  <button type="button" data-lightbox="assets/img/shots/clima/02.jpg"><img src="assets/img/shots/clima/02.jpg" alt="Clima" loading="lazy" width="820" height="1777" /></button>
-                  <button type="button" data-lightbox="assets/img/shots/clima/03.jpg"><img src="assets/img/shots/clima/03.jpg" alt="Clima" loading="lazy" width="820" height="1777" /></button>
+                  <button type="button" data-lightbox="assets/img/shots/clima/01.jpg"><img src="assets/img/shots/clima/01.jpg" alt="Clima" loading="lazy" width="390" height="782" /></button>
+                  <button type="button" data-lightbox="assets/img/shots/clima/02.jpg"><img src="assets/img/shots/clima/02.jpg" alt="Clima" loading="lazy" width="390" height="782" /></button>
+                  <button type="button" data-lightbox="assets/img/shots/clima/03.jpg"><img src="assets/img/shots/clima/03.jpg" alt="Clima" loading="lazy" width="390" height="782" /></button>
                 </div>
               </div>
             </details></li>
@@ -722,9 +827,9 @@
                   <ul><li>UIKit</li><li>Table views</li><li>Local persistence</li></ul>
                 </div>
                 <div class="idx__shots">
-                  <button type="button" data-lightbox="assets/img/shots/todoey/01.jpg"><img src="assets/img/shots/todoey/01.jpg" alt="Todoey" loading="lazy" width="820" height="1777" /></button>
-                  <button type="button" data-lightbox="assets/img/shots/todoey/02.jpg"><img src="assets/img/shots/todoey/02.jpg" alt="Todoey" loading="lazy" width="820" height="1777" /></button>
-                  <button type="button" data-lightbox="assets/img/shots/todoey/03.jpg"><img src="assets/img/shots/todoey/03.jpg" alt="Todoey" loading="lazy" width="820" height="1777" /></button>
+                  <button type="button" data-lightbox="assets/img/shots/todoey/01.jpg"><img src="assets/img/shots/todoey/01.jpg" alt="Todoey" loading="lazy" width="390" height="845" /></button>
+                  <button type="button" data-lightbox="assets/img/shots/todoey/02.jpg"><img src="assets/img/shots/todoey/02.jpg" alt="Todoey" loading="lazy" width="390" height="845" /></button>
+                  <button type="button" data-lightbox="assets/img/shots/todoey/03.jpg"><img src="assets/img/shots/todoey/03.jpg" alt="Todoey" loading="lazy" width="390" height="845" /></button>
                 </div>
               </div>
             </details></li>
@@ -743,9 +848,9 @@
                   <ul><li>UIKit</li><li>Auto Layout</li><li>Segues</li></ul>
                 </div>
                 <div class="idx__shots">
-                  <button type="button" data-lightbox="assets/img/shots/tipsy/01.jpg"><img src="assets/img/shots/tipsy/01.jpg" alt="Tipsy" loading="lazy" width="820" height="1777" /></button>
-                  <button type="button" data-lightbox="assets/img/shots/tipsy/02.jpg"><img src="assets/img/shots/tipsy/02.jpg" alt="Tipsy" loading="lazy" width="820" height="1777" /></button>
-                  <button type="button" data-lightbox="assets/img/shots/tipsy/03.jpg"><img src="assets/img/shots/tipsy/03.jpg" alt="Tipsy" loading="lazy" width="820" height="1777" /></button>
+                  <button type="button" data-lightbox="assets/img/shots/tipsy/01.jpg"><img src="assets/img/shots/tipsy/01.jpg" alt="Tipsy" loading="lazy" width="390" height="845" /></button>
+                  <button type="button" data-lightbox="assets/img/shots/tipsy/02.jpg"><img src="assets/img/shots/tipsy/02.jpg" alt="Tipsy" loading="lazy" width="390" height="845" /></button>
+                  <button type="button" data-lightbox="assets/img/shots/tipsy/03.jpg"><img src="assets/img/shots/tipsy/03.jpg" alt="Tipsy" loading="lazy" width="390" height="845" /></button>
                 </div>
               </div>
             </details></li>
@@ -764,9 +869,9 @@
                   <ul><li>UIKit</li><li>MVC</li><li>Auto Layout</li></ul>
                 </div>
                 <div class="idx__shots">
-                  <button type="button" data-lightbox="assets/img/shots/bmi/01.jpg"><img src="assets/img/shots/bmi/01.jpg" alt="BMI Calculator" loading="lazy" width="820" height="1777" /></button>
-                  <button type="button" data-lightbox="assets/img/shots/bmi/02.jpg"><img src="assets/img/shots/bmi/02.jpg" alt="BMI Calculator" loading="lazy" width="820" height="1777" /></button>
-                  <button type="button" data-lightbox="assets/img/shots/bmi/03.jpg"><img src="assets/img/shots/bmi/03.jpg" alt="BMI Calculator" loading="lazy" width="820" height="1777" /></button>
+                  <button type="button" data-lightbox="assets/img/shots/bmi/01.jpg"><img src="assets/img/shots/bmi/01.jpg" alt="BMI Calculator" loading="lazy" width="390" height="845" /></button>
+                  <button type="button" data-lightbox="assets/img/shots/bmi/02.jpg"><img src="assets/img/shots/bmi/02.jpg" alt="BMI Calculator" loading="lazy" width="390" height="845" /></button>
+                  <button type="button" data-lightbox="assets/img/shots/bmi/03.jpg"><img src="assets/img/shots/bmi/03.jpg" alt="BMI Calculator" loading="lazy" width="390" height="845" /></button>
                 </div>
               </div>
             </details></li>
@@ -786,7 +891,7 @@
       <section id="craft" aria-labelledby="craft-h">
         <div class="shell">
           <div class="s-head">
-            <span class="s-head__no">05 &mdash; Craft</span>
+            <span class="s-head__no">06 &mdash; Craft</span>
             <h2 id="craft-h">What I actually <em>own</em></h2>
             <p>
               Not a list of logos. These are the four things I can be handed on day one without supervision,
@@ -852,7 +957,7 @@
       <section id="path" aria-labelledby="path-h">
         <div class="shell">
           <div class="s-head">
-            <span class="s-head__no">06 &mdash; Path</span>
+            <span class="s-head__no">07 &mdash; Path</span>
             <h2 id="path-h">How I got here</h2>
             <p>
               I did not start in mobile. I started in compliance and QA, which is where I learned that
@@ -888,7 +993,7 @@
             <div class="path__item" data-reveal>
               <div class="path__when">2025 &rarr;</div>
               <div class="path__what">
-                <h3>Friscora <span>&mdash; in TestFlight</span></h3>
+                <h3>Friscora <span>&mdash; on the App Store</span></h3>
                 <p>
                   A SwiftUI personal finance app with statement import, rule-based categorisation, shift
                   scheduling and salary projection, in four languages.
@@ -944,7 +1049,7 @@
     <!-- ============ CONTACT ============ -->
     <section class="contact" id="contact" aria-labelledby="contact-h">
       <div class="shell">
-        <p class="eyebrow eyebrow--accent" data-reveal>07 &mdash; Contact</p>
+        <p class="eyebrow eyebrow--accent" data-reveal>08 &mdash; Contact</p>
         <h2 id="contact-h" data-reveal style="--d: 60ms">Hire the person who <em>finishes</em> things.</h2>
         <p class="contact__lead" data-reveal style="--d: 120ms">
           I am looking for an iOS or cross-platform role where I can own real surface area, in Warsaw or
@@ -958,9 +1063,8 @@
               class="contact__portrait"
               src="assets/img/portrait.jpg"
               alt="Daulet Niyazov"
-              width="96"
-              height="96"
-              loading="lazy"
+              width="256"
+              height="256"
             />
             <a class="contact__mail" href="mailto:17niyazov@gmail.com">17niyazov@gmail.com</a>
           </div>
@@ -971,6 +1075,7 @@
             <li><a href="assets/cv.pdf" download><span>Curriculum vitae (PDF)</span><span>&darr;</span></a></li>
             <li><a href="https://apps.apple.com/us/app/anotherlife-habit-tracker/id6752122842" target="_blank" rel="noopener"><span>AnotherLife on the App Store</span><span>&rarr;</span></a></li>
             <li><a href="https://apps.apple.com/kz/app/just-to-study-ai/id6826559322" target="_blank" rel="noopener"><span>Just To Study AI on the App Store</span><span>&rarr;</span></a></li>
+            <li><a href="https://apps.apple.com/pl/app/friscora/id6757132366" target="_blank" rel="noopener"><span>Friscora on the App Store</span><span>&rarr;</span></a></li>
           </ul>
         </div>
       </div>
@@ -997,6 +1102,7 @@
           </p>
           <p>
             <b>Friscora</b> &mdash;
+            <a href="https://apps.apple.com/pl/app/friscora/id6757132366" target="_blank" rel="noopener">App Store</a>,
             <a href="https://niyazovdaulet.github.io/Friscora-Privacy/" target="_blank" rel="noopener">Privacy</a>,
             <a href="https://niyazovdaulet.github.io/Friscora-Support/" target="_blank" rel="noopener">Support</a>,
             <a href="https://niyazovdaulet.github.io/Friscora-Landing/" target="_blank" rel="noopener">Landing</a>
@@ -1014,6 +1120,6 @@
       <div class="lb__panel"><img class="lb__img" data-lb-img alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" /></div>
     </dialog>
 
-    <script src="assets/js/site.js?v=11" defer></script>
+    <script src="assets/js/site.js?v=13" defer></script>
   </body>
 </html>

@@ -215,6 +215,7 @@
 
   var lb = $("[data-lb]");
   var lbImg = $("[data-lb-img]");
+  var lbBlank = lbImg ? lbImg.getAttribute("src") : null;
 
   if (lb && lbImg && typeof lb.showModal === "function") {
     document.addEventListener("click", function (ev) {
@@ -231,7 +232,10 @@
     });
 
     lb.addEventListener("close", function () {
-      lbImg.removeAttribute("src");
+      // Drop the big image but keep a valid src: an <img> with none is invalid.
+      if (lbBlank) lbImg.src = lbBlank;
+      else lbImg.removeAttribute("src");
+      lbImg.alt = "";
     });
   }
 

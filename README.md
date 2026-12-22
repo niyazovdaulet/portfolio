@@ -33,7 +33,7 @@ or a video — otherwise returning visitors keep the old copy.
 |---|---|
 | Hero | Name, positioning, status, and a device playing the Just To Study App Store preview |
 | Ledger | Six factual rows: stores, platforms, languages, stack, release work, location |
-| Theaters 01–03 | Full-bleed dark case studies — Just To Study AI, AnotherLife, Friscora |
+| Theaters 01–04 | Full-bleed dark case studies — Just To Study AI, JTS Admin, AnotherLife, Friscora |
 | Index | `<details>` rows for the smaller builds, each with screenshots |
 | Craft | Ship · Build · Design · Operate, with concrete receipts |
 | Path | Career, from compliance and QA into mobile |
@@ -91,19 +91,47 @@ ffmpeg -ss 2 -i assets/media/example-demo.mp4 -frames:v 1 -q:v 5 assets/media/ex
 An App Store preview video usually has the app's marketing frame and headline around the
 screen. Crop that off before using it inside the CSS device, or you get a phone inside a phone.
 
+## Screenshots
+
+Every screenshot is regenerated from the source projects by
+`scripts/build-shots.py`, which crops the phone screen out of captures that bake in a
+device bezel or the simulator's window chrome, resizes, and writes progressive 4:4:4 JPEG.
+Three sizes, chosen by where the image is used:
+
+| Use | Width | Why |
+|---|---|---|
+| Reel frames inside the CSS device | 440 px | the frame never shows more than ~172 px CSS |
+| AnotherLife gallery | 760 px | these are also the lightbox source |
+| Collapsed index rows | 390 px | small thumbnails behind a `<details>` |
+
+**Do not put `loading="lazy"` on a reel frame.** Those images are revealed by a JavaScript
+class toggle, not by scrolling, so the browser's lazy heuristic has no idea they are about to
+be shown and the device renders empty until the fetch lands. Lazy loading is correct only for
+the gallery and the collapsed index rows, which are revealed by scrolling and by opening a row.
+
 ## Known gaps
 
 - The **Path** section gives eras ("Now", "Before mobile") rather than exact employment dates,
   because the dates were not recoverable from `cv.pdf`. Add them to `index.html` in the
   `.path__when` cells when convenient.
-- **Friscora** is described as in TestFlight. Update the copy and add an App Store button in
-  the Friscora theater once it ships.
+- **JTS Admin** has no screenshots, so its section is copy and spec only. It is the one app
+  on the page without visuals; simulator captures of the CRM and a role home would strengthen
+  it considerably.
 
 ## Content accuracy
 
 Everything on the page is checked against the repositories and the CV. No traffic or revenue
 figures are claimed. Friscora is described as rule-based rather than AI-powered, matching its
 own README. Just To Study AI is published by Just To Study; the page says so in the footer.
+
+Release dates and store availability come from the iTunes lookup API rather than memory:
+
+```bash
+curl -s "https://itunes.apple.com/lookup?bundleId=daukas-personal.Friscora&country=pl"
+```
+
+No version number is printed anywhere, because the store and the repositories disagree about
+which version is current for both Friscora and Just To Study AI.
 
 ## License
 
