@@ -40,7 +40,7 @@
   --t-h2: clamp(2.3rem, 6vw, 5rem);
   --t-h3: clamp(1.3rem, 2.5vw, 2.1rem);
   --t-lead: clamp(1.05rem, 1.35vw, 1.35rem);
-  --t-meta: clamp(0.6875rem, 0.8vw, 0.76rem); /* never below 11px */
+  --t-meta: clamp(0.75rem, 0.8vw, 0.78rem); /* never below 12px */
 
   --ease: cubic-bezier(0.22, 0.68, 0.18, 1);
   --radius: 14px;
@@ -215,7 +215,7 @@ a { color: inherit; }
   width: 27px; height: 27px;
   border: 1px solid currentColor;
   border-radius: 7px;
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   letter-spacing: 0.02em;
   font-weight: 500;
 }
@@ -225,7 +225,7 @@ a { color: inherit; }
   display: none;
   gap: clamp(14px, 2vw, 30px);
   font-family: var(--f-mono);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -408,7 +408,7 @@ a { color: inherit; }
   width: fit-content;
   max-width: 100%;
   font-family: var(--f-mono);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   letter-spacing: 0.04em;
   color: var(--ink-2);
   background: var(--paper-2);
@@ -453,7 +453,7 @@ a { color: inherit; }
   border: 1px solid var(--line);
   box-shadow: 0 12px 30px -14px rgba(21, 20, 15, 0.4);
   font-family: var(--f-mono);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   white-space: nowrap;
@@ -659,7 +659,7 @@ a { color: inherit; }
 .chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 0; padding: 0; list-style: none; }
 .chips li {
   font-family: var(--f-mono);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   letter-spacing: 0.06em;
   padding: 6px 11px;
   border: 1px solid var(--ground-line);
@@ -825,7 +825,7 @@ a { color: inherit; }
 .note p { margin: 0; font-size: 0.92rem; line-height: 1.66; color: var(--on-ground-2); }
 .note__tag {
   font-family: var(--f-mono);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--accent);
@@ -904,7 +904,7 @@ a { color: inherit; }
   letter-spacing: 0.1em;
   color: var(--ink-3);
 }
-.idx__year { display: none; text-align: right; }
+.idx__year { display: none; text-align: right; white-space: nowrap; }
 .idx__name {
   font-size: clamp(1.15rem, 2.2vw, 1.65rem);
   font-weight: 500;
@@ -914,7 +914,7 @@ a { color: inherit; }
 .idx__stack {
   display: none;
   font-family: var(--f-mono);
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   color: var(--ink-3);
   letter-spacing: 0.02em;
 }
@@ -978,7 +978,7 @@ a { color: inherit; }
 }
 .idx__copy ul li {
   font-family: var(--f-mono);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   letter-spacing: 0.05em;
   padding: 5px 10px;
   border: 1px solid var(--line);
@@ -1082,7 +1082,7 @@ a { color: inherit; }
 .certs { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; }
 .certs li {
   font-family: var(--f-mono);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   letter-spacing: 0.04em;
   padding: 6px 11px;
   border: 1px solid var(--line);
@@ -1208,7 +1208,7 @@ a { color: inherit; }
   justify-content: space-between;
   gap: 14px;
   font-family: var(--f-mono);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
