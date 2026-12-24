@@ -31,7 +31,7 @@
       href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400..700&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="assets/css/site.css?v=18" />
+    <link rel="stylesheet" href="assets/css/site.css?v=19" />
 
     <script type="application/ld+json">
       {
@@ -735,9 +735,10 @@
             <div class="reel__stage">
               <div class="device">
                 <div class="device__screen" data-stage>
-                  <img data-i="1" class="is-on" src="assets/img/shots/family/01.jpg" alt="Family home screen with a days-together counter, upcoming plans and shortcut tiles" width="440" height="957" />
-                  <img data-i="2" src="assets/img/shots/family/02.jpg" alt="Family settings with profile, partner invite, notifications, language and text size" width="440" height="957" fetchpriority="low" />
-                  <img data-i="3" src="assets/img/shots/family/03.jpg" alt="Family sign-in screen with Sign in with Apple" width="440" height="957" fetchpriority="low" />
+                  <img data-i="1" class="is-on" src="assets/img/shots/family/01.jpg" alt="Family home screen: a photo mosaic behind a counter reading 120 days together, the partner's mood, and shortcut tiles for Menu, Wishlist, Dates, Shopping, Movies and Map" width="440" height="957" />
+                  <img data-i="2" src="assets/img/shots/family/02.jpg" alt="Family memory feed: a photo post from Anya with a caption, a location and two comments, and the next memory below it" width="440" height="957" fetchpriority="low" />
+                  <img data-i="3" src="assets/img/shots/family/03.jpg" alt="Family wishlist: items drawn as gift tags on strings, split into a Hers row and a Mine row, each with a price and the shop it came from" width="440" height="957" fetchpriority="low" />
+                  <img data-i="4" src="assets/img/shots/family/04.jpg" alt="Family date ideas drawn as perforated tickets, split into Want to go and Been there, with a struck-through stub stamped it happened" width="440" height="957" fetchpriority="low" />
                 </div>
                 <div class="device__glare" aria-hidden="true"></div>
               </div>
@@ -748,29 +749,40 @@
                 <span class="beat__no">Beat 01 / Together</span>
                 <h3>A number two people check every day</h3>
                 <p>
-                  The home screen opens on the count of days together, then the plans that are coming,
-                  then the rest of the app as tiles. Both partners see the same thing at the same moment,
-                  because the row belongs to the couple rather than to either account.
+                  The home screen opens on the count of days together, laid over a mosaic that pulls photos
+                  from the couple's own memories and rotates them a tile at a time. Under it sit the
+                  partner's mood, what is coming up, and the rest of the app as tiles.
                 </p>
               </article>
 
               <article class="beat" data-shot="2" data-reveal>
-                <span class="beat__no">Beat 02 / Two languages, two readers</span>
-                <h3>Settings that assume nothing about you</h3>
+                <span class="beat__no">Beat 02 / Memories</span>
+                <h3>A feed with an audience of one</h3>
                 <p>
-                  Russian and English across 620+ strings, text size that actually changes the interface,
-                  and a partner invite that is its own flow rather than a buried field. The person you
-                  share the app with may not read the language you do.
+                  Photos, a caption, a place and a comment thread &mdash; the shape of a social feed with
+                  everything social taken out. No followers, no ranking, no strangers. The captions here are
+                  Russian under English chrome, which is the normal case rather than an edge one: the app is
+                  built for two people who may not read the same language.
                 </p>
               </article>
 
               <article class="beat" data-shot="3" data-reveal>
-                <span class="beat__no">Beat 03 / The front door</span>
-                <h3>Sign in with Apple, done properly</h3>
+                <span class="beat__no">Beat 03 / Wanting things out loud</span>
+                <h3>A wishlist you can actually buy from</h3>
                 <p>
-                  Nonce handling, sessions in the Keychain, and Supabase row-level security behind it, so
-                  the server refuses data that is not yours even if the client asks wrongly. The rules
-                  live in Postgres, not in the view.
+                  Each wish is a gift tag on a string, split into hers and mine, carrying a price and the shop
+                  it came from. Paste a link and the price is parsed out of it. One partner can reserve an item
+                  quietly, so the other is not told what is coming.
+                </p>
+              </article>
+
+              <article class="beat" data-shot="4" data-reveal>
+                <span class="beat__no">Beat 04 / Plans worth keeping</span>
+                <h3>Date ideas as tickets, torn when used</h3>
+                <p>
+                  Ideas are perforated ticket stubs under <em>want to go,</em> each marked with who suggested it
+                  and roughly what it costs. Doing one moves it to <em>been there,</em> title struck through and a
+                  stamp across the stub. The reward for a plan is the stub it leaves behind.
                 </p>
               </article>
             </div>
@@ -1256,6 +1268,6 @@
       <div class="lb__panel"><img class="lb__img" data-lb-img alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" /></div>
     </dialog>
 
-    <script src="assets/js/site.js?v=18" defer></script>
+    <script src="assets/js/site.js?v=19" defer></script>
   </body>
 </html>

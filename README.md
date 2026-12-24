@@ -123,9 +123,17 @@ the gallery and the collapsed index rows, which are revealed by scrolling and by
   yet. It is the only CV project with no section here.
 - **JTS Admin** has no screenshots, so its section is copy and spec only. Captures of the CRM
   board and a role home are coming; the owner asked to be left alone while developing it.
-- **Family** ships three screenshots. The rest of `Family/design/` is empty states, and
-  `sim-menu.png` has a Supabase error dialog on screen, so none of those are usable. Populated
-  captures of the wishlist, date-ideas and mood screens would let that reel grow.
+- **Family**'s four screenshots come from the app's own screenshot mode, not a real account:
+  `xcrun simctl launch <device> daukas-personal.Family -demoMain -demoLanguage en`, which seeds
+  the preview couple and every add-on list with no network and no sign-in. The originals and the
+  full method are in `design/portfolio/` in the Family project. Memory captions and list items
+  stay Russian because the fixtures are written that way; only the chrome is English.
+- Family's demo photos need a workaround. `Memory.swift` points them at plain Unsplash URLs, but
+  `MemoryPhotoView` loads through `StorageImage`, whose `PrivateImageStore.bucketAndPath()` only
+  resolves Supabase `object/<bucket>/…` URLs and returns nil for anything else — so every demo
+  photo fails and the hero mosaic renders placeholders. The shots were taken after pre-seeding
+  the on-disk cache it checks first. **That is a bug in the app's own demo path**, worth fixing
+  there with a `#if DEBUG` URLSession fallback; nothing about it is the portfolio's problem.
 
 ## Content accuracy
 

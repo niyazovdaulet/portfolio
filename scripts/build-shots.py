@@ -16,6 +16,7 @@ from PIL import Image
 
 X   = "/Users/dauka/Desktop/all folders/xcode"
 JTS = "/Users/dauka/Desktop/JTS/just-to-study/AppStoreAssets/raw/iphone-6.9/en/light"
+FAM = f"{X}/personal/Family/design/portfolio"
 OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets/img")
 
 REEL = (440, 72)
@@ -39,11 +40,13 @@ JOBS = [
     (f"{X}/personal/Friscora/Friscora - Media/AddView.png",       "shots/friscora/03.jpg", REEL, None),
     (f"{X}/personal/Friscora/Friscora - Media/ScheduleView.png",  "shots/friscora/04.jpg", REEL, None),
 
-    # --- Family: raw iPhone 16 Pro screens. Only the three with real content;
-    #     the rest of the set is empty states and one Supabase error dialog.
-    (f"{X}/personal/Family/design/sim-home.png",     "shots/family/01.jpg", REEL, None),
-    (f"{X}/personal/Family/design/sim-settings.png", "shots/family/02.jpg", REEL, None),
-    (f"{X}/personal/Family/design/sim-launch.png",   "shots/family/03.jpg", REEL, None),
+    # --- Family: iPhone 17 Pro, captured from the app's own `-demoMain -demoLanguage en`
+    #     screenshot mode. See design/portfolio/README.txt in the Family project for how,
+    #     including the cache pre-seed its demo photos need.
+    (f"{FAM}/shot-home.png",     "shots/family/01.jpg", REEL, None),
+    (f"{FAM}/shot-feed.png",     "shots/family/02.jpg", REEL, None),
+    (f"{FAM}/shot-wishlist.png", "shots/family/03.jpg", REEL, None),
+    (f"{FAM}/shot-dates.png",    "shots/family/04.jpg", REEL, None),
 
     # --- AnotherLife: App Store creatives, shown as a gallery not in a frame
     *[(f"{X}/personal/AnotherLife/AnotherLife media/updated/{i}.png",
