@@ -1,122 +1,109 @@
-import os, numpy as np
+#!/usr/bin/env python3
+"""Rebuild every screenshot on the site from the source projects.
+
+Captures that bake in a device bezel, or the macOS simulator's window chrome,
+are cropped to the screen itself -- status bar and all -- so the CSS device
+frame wraps a real screen instead of a picture of another phone. The crop
+boxes below were measured off the sources; the comment on each says what it is.
+
+Sizes are chosen by where the image is used:
+  reel frames  440px  the device frame never shows more than ~172px CSS
+  gallery      760px  also the lightbox source, so it must survive fullscreen
+  index rows   390px  small thumbnails behind a collapsed <details>
+"""
+import os
 from PIL import Image
 
 X   = "/Users/dauka/Desktop/all folders/xcode"
 JTS = "/Users/dauka/Desktop/JTS/just-to-study/AppStoreAssets/raw/iphone-6.9/en/light"
-OUT = "/Users/dauka/Desktop/all folders/portfolio/assets/img"
+OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets/img")
 
-def runs_of(idx):
-    r, s, p = [], idx[0], idx[0]
-    for v in idx[1:]:
-        if v != p + 1: r.append((s, p)); s = v
-        p = v
-    r.append((s, p)); return r
+REEL = (440, 72)
+GAL  = (760, 74)
+ROW  = (390, 72)
 
-def strip_chrome(a, y, ch):
-    """Simulator window captures bake in a flat grey toolbar above the device."""
-    h = a.shape[0]
-    last = -1
-    for ry in range(min(int(h * 0.25), y + ch)):
-        row = a[ry]; med = np.median(row, axis=0)
-        if 25 < med.mean() < 75 and (np.abs(row - med).sum(axis=1) < 18).mean() > 0.9:
-            last = ry
-    if last < 0: return y, ch
-    ny = max(y, last + 1)
-    return ny, ch - (ny - y)
-
-def screen_crop(a, frac):
-    h, w, _ = a.shape
-    dark = np.where(a[int(h * frac)].sum(axis=1) // 3 < 70)[0]
-    if len(dark) < 2: return None
-    rs = [r for r in runs_of(dark) if r[1] - r[0] > 6]
-    left  = [r for r in rs if r[1] < w / 2]
-    right = [r for r in rs if r[0] > w / 2]
-    if not left or not right: return None
-    L, R = left[-1], right[0]
-    bez = max(L[1] - L[0] + 1, R[1] - R[0] + 1)
-    d = np.where(a[:, (L[0] + L[1]) // 2].sum(axis=1) // 3 < 70)[0]
-    if len(d) < 2: return None
-    top, bot = max(runs_of(d), key=lambda r: r[1] - r[0])
-    y0, y1 = top + bez, bot - bez
-    x0, x1 = L[1] + 1, R[0] - 1
-    if x1 <= x0 or y1 <= y0: return None
-    return (x0, y0, x1 - x0 + 1, y1 - y0 + 1)
-
-def best_crop(a):
-    cands = [c for c in (screen_crop(a, f) for f in (0.3, 0.5, 0.7, 0.4, 0.6)) if c]
-    ok = [c for c in cands if 0.42 <= c[2] / c[3] <= 0.56]
-    return ok[0] if ok else None
-
-def make(src, rel, width, quality, crop=False):
-    assert os.path.exists(src), src
-    im = Image.open(src).convert("RGB")
-    if crop:
-        a = np.asarray(im).astype(int)
-        c = best_crop(a)
-        if not c:
-            print(f"!! no crop {rel}"); return
-        x, y, cw, ch = c
-        y, ch = strip_chrome(a, y, ch)
-        im = im.crop((x, y, x + cw, y + ch))
-    w, h = im.size
-    im = im.resize((width, round(h * width / w)), Image.LANCZOS)
-    dst = os.path.join(OUT, rel)
-    os.makedirs(os.path.dirname(dst), exist_ok=True)
-    im.save(dst, "JPEG", quality=quality, subsampling=0, optimize=True, progressive=True)
-    return im.size, os.path.getsize(dst)
-
-REEL_W, REEL_Q = 440, 72      # device frame shows <=172px CSS
-GAL_W,  GAL_Q  = 760, 74      # also the lightbox source
-ROW_W,  ROW_Q  = 390, 72      # collapsed index rows
-
+# source, destination, (width, quality), crop box or None
+# crop boxes are (x, y, w, h) of the screen inside the capture
 JOBS = [
- # --- JTS reel ---
- (f"{JTS}/01_call.png",  "shots/jts/01.jpg", REEL_W, REEL_Q, False),
- (f"{JTS}/03_home.png",  "shots/jts/02.jpg", REEL_W, REEL_Q, False),
- (f"{JTS}/02_picker.png","shots/jts/03.jpg", REEL_W, REEL_Q, False),
- (f"{JTS}/04c_practice_speaking.png", "shots/jts/04.jpg", REEL_W, REEL_Q, False),
- (f"{JTS}/05_ielts.png", "shots/jts/05.jpg", REEL_W, REEL_Q, False),
- (f"{JTS}/06_luna.png",  "shots/jts/06.jpg", REEL_W, REEL_Q, False),
- # --- Friscora reel (raw screens, not the marketing creatives) ---
- (f"{X}/personal/Friscora/Friscora - Media/DashboardView.png", "shots/friscora/01.jpg", REEL_W, REEL_Q, False),
- (f"{X}/personal/Friscora/Friscora - Media/AnalyticsView.png", "shots/friscora/02.jpg", REEL_W, REEL_Q, False),
- (f"{X}/personal/Friscora/Friscora - Media/AddView.png",       "shots/friscora/03.jpg", REEL_W, REEL_Q, False),
- (f"{X}/personal/Friscora/Friscora - Media/ScheduleView.png",  "shots/friscora/04.jpg", REEL_W, REEL_Q, False),
- # --- AnotherLife App Store creatives (gallery + lightbox) ---
- *[(f"{X}/personal/AnotherLife/AnotherLife media/updated/{i}.png",
-    f"shots/anotherlife/0{i}.jpg", GAL_W, GAL_Q, False) for i in range(1, 7)],
- # --- index rows ---
- (f"{X}/personal/Filmly/Screenshots/FavoritesPage-3.png", "shots/filmly/01.jpg", ROW_W, ROW_Q, True),
- (f"{X}/personal/Filmly/Screenshots/MovieCardPage-1.png", "shots/filmly/02.jpg", ROW_W, ROW_Q, True),
- (f"{X}/personal/Filmly/Screenshots/FiltersPage.png",     "shots/filmly/03.jpg", ROW_W, ROW_Q, True),
- (f"{X}/personal/RecipeBookApp/Screenshots/1.png", "shots/recipebook/01.jpg", ROW_W, ROW_Q, True),
- (f"{X}/personal/RecipeBookApp/Screenshots/2.png", "shots/recipebook/02.jpg", ROW_W, ROW_Q, True),
- (f"{X}/personal/RecipeBookApp/Screenshots/7.png", "shots/recipebook/03.jpg", ROW_W, ROW_Q, True),
- (f"{X}/cursor.ai/iPhone Weather Clone/WeatherApp media/1.png", "shots/weather/01.jpg", ROW_W, ROW_Q, False),
- (f"{X}/cursor.ai/iPhone Weather Clone/WeatherApp media/2.png", "shots/weather/02.jpg", ROW_W, ROW_Q, False),
- (f"{X}/cursor.ai/iPhone Weather Clone/WeatherApp media/3.png", "shots/weather/03.jpg", ROW_W, ROW_Q, False),
- (f"{X}/udemy/Clima/Clima media/1.png", "shots/clima/01.jpg", ROW_W, ROW_Q, True),
- (f"{X}/udemy/Clima/Clima media/3.png", "shots/clima/02.jpg", ROW_W, ROW_Q, True),
- (f"{X}/udemy/Clima/Clima media/4.png", "shots/clima/03.jpg", ROW_W, ROW_Q, True),
- (f"{X}/udemy/Tipsy - IV/Tipsy media/tipsy-1.png", "shots/tipsy/01.jpg", ROW_W, ROW_Q, False),
- (f"{X}/udemy/Tipsy - IV/Tipsy media/tipsy-2.png", "shots/tipsy/02.jpg", ROW_W, ROW_Q, False),
- (f"{X}/udemy/Tipsy - IV/Tipsy media/tipsy-3.png", "shots/tipsy/03.jpg", ROW_W, ROW_Q, False),
- (f"{X}/udemy/BMI-Calculator - II/BMI Calculator media/bmi-1.png", "shots/bmi/01.jpg", ROW_W, ROW_Q, False),
- (f"{X}/udemy/BMI-Calculator - II/BMI Calculator media/bmi-2.png", "shots/bmi/02.jpg", ROW_W, ROW_Q, False),
- (f"{X}/udemy/BMI-Calculator - II/BMI Calculator media/bmi-3.png", "shots/bmi/03.jpg", ROW_W, ROW_Q, False),
- (f"{X}/udemy/Todoey - V/Todoey media/todoey-5.png", "shots/todoey/01.jpg", ROW_W, ROW_Q, False),
- (f"{X}/udemy/Todoey - V/Todoey media/todoey-3.png", "shots/todoey/02.jpg", ROW_W, ROW_Q, False),
- (f"{X}/udemy/Todoey - V/Todoey media/todoey-4.png", "shots/todoey/03.jpg", ROW_W, ROW_Q, False),
+    # --- Just To Study AI: clean iPhone 6.9" captures, no crop needed
+    (f"{JTS}/01_call.png",                "shots/jts/01.jpg", REEL, None),
+    (f"{JTS}/03_home.png",                "shots/jts/02.jpg", REEL, None),
+    (f"{JTS}/02_picker.png",              "shots/jts/03.jpg", REEL, None),
+    (f"{JTS}/04c_practice_speaking.png",  "shots/jts/04.jpg", REEL, None),
+    (f"{JTS}/05_ielts.png",               "shots/jts/05.jpg", REEL, None),
+    (f"{JTS}/06_luna.png",                "shots/jts/06.jpg", REEL, None),
+
+    # --- Friscora: raw iPhone 16 Pro screens
+    (f"{X}/personal/Friscora/Friscora - Media/DashboardView.png", "shots/friscora/01.jpg", REEL, None),
+    (f"{X}/personal/Friscora/Friscora - Media/AnalyticsView.png", "shots/friscora/02.jpg", REEL, None),
+    (f"{X}/personal/Friscora/Friscora - Media/AddView.png",       "shots/friscora/03.jpg", REEL, None),
+    (f"{X}/personal/Friscora/Friscora - Media/ScheduleView.png",  "shots/friscora/04.jpg", REEL, None),
+
+    # --- Family: raw iPhone 16 Pro screens. Only the three with real content;
+    #     the rest of the set is empty states and one Supabase error dialog.
+    (f"{X}/personal/Family/design/sim-home.png",     "shots/family/01.jpg", REEL, None),
+    (f"{X}/personal/Family/design/sim-settings.png", "shots/family/02.jpg", REEL, None),
+    (f"{X}/personal/Family/design/sim-launch.png",   "shots/family/03.jpg", REEL, None),
+
+    # --- AnotherLife: App Store creatives, shown as a gallery not in a frame
+    *[(f"{X}/personal/AnotherLife/AnotherLife media/updated/{i}.png",
+       f"shots/anotherlife/0{i}.jpg", GAL, None) for i in range(1, 7)],
+
+    # --- Filmly: macOS simulator window captures, device drawn inside
+    (f"{X}/personal/Filmly/Screenshots/FavoritesPage-3.png", "shots/filmly/01.jpg", ROW, (32, 170, 546, 1162)),
+    (f"{X}/personal/Filmly/Screenshots/MovieCardPage-1.png", "shots/filmly/02.jpg", ROW, (32, 170, 546, 1162)),
+    (f"{X}/personal/Filmly/Screenshots/FiltersPage.png",     "shots/filmly/03.jpg", ROW, (30, 167, 546, 1162)),
+
+    # --- RecipeBook: simulator captures with a thin bezel
+    (f"{X}/personal/RecipeBookApp/Screenshots/1.png", "shots/recipebook/01.jpg", ROW, (28, 22, 542, 1213)),
+    (f"{X}/personal/RecipeBookApp/Screenshots/2.png", "shots/recipebook/02.jpg", ROW, (24, 26, 542, 1213)),
+    (f"{X}/personal/RecipeBookApp/Screenshots/7.png", "shots/recipebook/03.jpg", ROW, (20, 23, 542, 1213)),
+
+    # --- Clima: marketing mockups, an iPhone 12 drawn on a cream backdrop
+    (f"{X}/udemy/Clima/Clima media/1.png", "shots/clima/01.jpg", ROW, (200, 25, 497, 1053)),
+    (f"{X}/udemy/Clima/Clima media/3.png", "shots/clima/02.jpg", ROW, (197, 24, 497, 1053)),
+    (f"{X}/udemy/Clima/Clima media/4.png", "shots/clima/03.jpg", ROW, (202, 26, 497, 1053)),
+
+    # --- clean captures, no crop
+    (f"{X}/cursor.ai/iPhone Weather Clone/WeatherApp media/1.png", "shots/weather/01.jpg", ROW, None),
+    (f"{X}/cursor.ai/iPhone Weather Clone/WeatherApp media/2.png", "shots/weather/02.jpg", ROW, None),
+    (f"{X}/cursor.ai/iPhone Weather Clone/WeatherApp media/3.png", "shots/weather/03.jpg", ROW, None),
+    (f"{X}/udemy/Tipsy - IV/Tipsy media/tipsy-1.png", "shots/tipsy/01.jpg", ROW, None),
+    (f"{X}/udemy/Tipsy - IV/Tipsy media/tipsy-2.png", "shots/tipsy/02.jpg", ROW, None),
+    (f"{X}/udemy/Tipsy - IV/Tipsy media/tipsy-3.png", "shots/tipsy/03.jpg", ROW, None),
+    (f"{X}/udemy/BMI-Calculator - II/BMI Calculator media/bmi-1.png", "shots/bmi/01.jpg", ROW, None),
+    (f"{X}/udemy/BMI-Calculator - II/BMI Calculator media/bmi-2.png", "shots/bmi/02.jpg", ROW, None),
+    (f"{X}/udemy/BMI-Calculator - II/BMI Calculator media/bmi-3.png", "shots/bmi/03.jpg", ROW, None),
+    # Todoey: todoey-1 and -2 are a blank screen and a modal, so they are skipped
+    (f"{X}/udemy/Todoey - V/Todoey media/todoey-5.png", "shots/todoey/01.jpg", ROW, None),
+    (f"{X}/udemy/Todoey - V/Todoey media/todoey-3.png", "shots/todoey/02.jpg", ROW, None),
+    (f"{X}/udemy/Todoey - V/Todoey media/todoey-4.png", "shots/todoey/03.jpg", ROW, None),
 ]
 
-total = 0
-dims = {}
-for src, rel, w, q, crop in JOBS:
-    r = make(src, rel, w, q, crop)
-    if not r: continue
-    (ow, oh), sz = r
-    total += sz
-    dims[rel] = (ow, oh)
-    print(f"{rel:28} {ow}x{oh}  ratio {ow/oh:.3f}  {sz//1024}KB")
-print(f"\nshots total: {total//1024}KB")
-import json; json.dump(dims, open("dims.json","w"))
+ICONS = [
+    (f"{X}/personal/Family/Family/Assets.xcassets/AppIcon.appiconset/1024.png", "icons/family.png"),
+]
+
+def main():
+    total = 0
+    for src, rel, (width, quality), box in JOBS:
+        assert os.path.exists(src), f"missing source: {src}"
+        im = Image.open(src).convert("RGB")
+        if box:
+            x, y, w, h = box
+            im = im.crop((x, y, x + w, y + h))
+        w, h = im.size
+        im = im.resize((width, round(h * width / w)), Image.LANCZOS)
+        dst = os.path.join(OUT, rel)
+        os.makedirs(os.path.dirname(dst), exist_ok=True)
+        im.save(dst, "JPEG", quality=quality, subsampling=0, optimize=True, progressive=True)
+        size = os.path.getsize(dst); total += size
+        print(f"{rel:28} {im.size[0]}x{im.size[1]}  ratio {im.size[0]/im.size[1]:.3f}  {size//1024}KB")
+    for src, rel in ICONS:
+        dst = os.path.join(OUT, rel)
+        Image.open(src).convert("RGB").resize((192, 192), Image.LANCZOS).save(dst, "PNG", optimize=True)
+        print(f"{rel:28} 192x192  {os.path.getsize(dst)//1024}KB")
+    print(f"\nshots total: {total//1024}KB")
+
+if __name__ == "__main__":
+    main()

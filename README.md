@@ -33,7 +33,7 @@ or a video — otherwise returning visitors keep the old copy.
 |---|---|
 | Hero | Name, positioning, status, and a device playing the Just To Study App Store preview |
 | Ledger | Six factual rows: stores, platforms, languages, stack, release work, location |
-| Theaters 01–04 | Full-bleed dark case studies — Just To Study AI, JTS Admin, AnotherLife, Friscora |
+| Theaters 01–05 | Full-bleed dark case studies — Just To Study AI, JTS Admin, AnotherLife, Friscora, Family |
 | Index | `<details>` rows for the smaller builds, each with screenshots |
 | Craft | Ship · Build · Design · Operate, with concrete receipts |
 | Path | Career, from compliance and QA into mobile |
@@ -104,6 +104,13 @@ Three sizes, chosen by where the image is used:
 | AnotherLife gallery | 760 px | these are also the lightbox source |
 | Collapsed index rows | 390 px | small thumbnails behind a `<details>` |
 
+**No drawn Dynamic Island.** The CSS device used to paint its own island pill on top of the
+screen. Every screenshot already has a real one, and on the shots whose status bar had been
+cropped away the drawn pill floated over app content and read as a fake phone. The frame now
+contributes only the body and the bezel; the island comes from the capture. That makes the
+crop boxes above load-bearing: a screenshot used inside the frame must include its own status
+bar.
+
 **Do not put `loading="lazy"` on a reel frame.** Those images are revealed by a JavaScript
 class toggle, not by scrolling, so the browser's lazy heuristic has no idea they are about to
 be shown and the device renders empty until the fetch lands. Lazy loading is correct only for
@@ -111,12 +118,14 @@ the gallery and the collapsed index rows, which are revealed by scrolling and by
 
 ## Known gaps
 
-- The **Path** section gives eras ("Now", "Before mobile") rather than exact employment dates,
-  because the dates were not recoverable from `cv.pdf`. Add them to `index.html` in the
-  `.path__when` cells when convenient.
-- **JTS Admin** has no screenshots, so its section is copy and spec only. It is the one app
-  on the page without visuals; simulator captures of the CRM and a role home would strengthen
-  it considerably.
+- **Café Storefront** (`xcode/personal/CoffeeApp`) is on the CV — a SwiftUI storefront with an
+  Apple Pay checkout over a FastAPI/Postgres backend he wrote himself — but is not on the site
+  yet. It is the only CV project with no section here.
+- **JTS Admin** has no screenshots, so its section is copy and spec only. Captures of the CRM
+  board and a role home are coming; the owner asked to be left alone while developing it.
+- **Family** ships three screenshots. The rest of `Family/design/` is empty states, and
+  `sim-menu.png` has a Supabase error dialog on screen, so none of those are usable. Populated
+  captures of the wishlist, date-ideas and mood screens would let that reel grow.
 
 ## Content accuracy
 
